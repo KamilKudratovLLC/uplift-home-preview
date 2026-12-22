@@ -1,0 +1,621 @@
+{
+ "meta": {
+  "company": "Uplift Systems",
+  "product": "Пассажирский лифт",
+  "rev": "2026-12",
+  "currency": "UZS"
+ },
+ "series": [
+  {
+   "id": "p450",
+   "code": "UPL P-450",
+   "name": "Компакт"
+  },
+  {
+   "id": "p630",
+   "code": "UPL P-630",
+   "name": "Универсал"
+  },
+  {
+   "id": "p1000",
+   "code": "UPL P-1000",
+   "name": "Бизнес"
+  }
+ ],
+ "groups": [
+  {
+   "key": "walls",
+   "label": "Отделка стен",
+   "labelEn": "Wall finish",
+   "prefix": "UPL-WL",
+   "items": [
+    {
+     "id": "steel",
+     "code": "UPL-WL-01",
+     "ru": "Нерж. сталь",
+     "en": "Stainless steel",
+     "hex": "#B9C0C4",
+     "img": null,
+     "note": ""
+    },
+    {
+     "id": "brushed",
+     "code": "UPL-WL-02",
+     "ru": "Нерж. сталь шлифованная",
+     "en": "Brushed stainless steel",
+     "hex": "#A8AFB4",
+     "img": null,
+     "note": ""
+    },
+    {
+     "id": "mirror",
+     "code": "UPL-WL-03",
+     "ru": "Нерж. сталь зеркальная",
+     "en": "Mirror stainless steel",
+     "hex": "#C9D3D6",
+     "img": null,
+     "note": ""
+    },
+    {
+     "id": "oak",
+     "code": "UPL-WL-04",
+     "ru": "Дуб",
+     "en": "Oak",
+     "hex": "#B08A5E",
+     "img": null,
+     "note": ""
+    },
+    {
+     "id": "walnut",
+     "code": "UPL-WL-05",
+     "ru": "Орех",
+     "en": "Walnut",
+     "hex": "#6B4A32",
+     "img": null,
+     "note": ""
+    },
+    {
+     "id": "lacquer",
+     "code": "UPL-WL-06",
+     "ru": "Лакокрасочное покрытие",
+     "en": "Lacquer",
+     "hex": "#E9E4DA",
+     "img": null,
+     "note": ""
+    },
+    {
+     "id": "graphite",
+     "code": "UPL-WL-07",
+     "ru": "Графит",
+     "en": "Graphite",
+     "hex": "#43474B",
+     "img": null,
+     "note": ""
+    },
+    {
+     "id": "black",
+     "code": "UPL-WL-08",
+     "ru": "Чёрный матовый",
+     "en": "Matte black",
+     "hex": "#1C1C1E",
+     "img": null,
+     "note": ""
+    },
+    {
+     "id": "gold",
+     "code": "UPL-WL-09",
+     "ru": "Золото",
+     "en": "Gold",
+     "hex": "#C9A961",
+     "img": null,
+     "note": ""
+    },
+    {
+     "id": "rose",
+     "code": "UPL-WL-10",
+     "ru": "Розовое золото",
+     "en": "Rose gold",
+     "hex": "#C89A86",
+     "img": null,
+     "note": ""
+    },
+    {
+     "id": "titan-gold",
+     "code": "UPL-WL-11",
+     "ru": "Титановое золото",
+     "en": "Titanium gold",
+     "hex": "#B79256",
+     "img": null,
+     "note": ""
+    },
+    {
+     "id": "champagne",
+     "code": "UPL-WL-12",
+     "ru": "Шампань",
+     "en": "Champagne",
+     "hex": "#C9B48C",
+     "img": null,
+     "note": ""
+    },
+    {
+     "id": "bronze",
+     "code": "UPL-WL-13",
+     "ru": "Бронза",
+     "en": "Bronze",
+     "hex": "#8A6A45",
+     "img": null,
+     "note": ""
+    },
+    {
+     "id": "copper",
+     "code": "UPL-WL-14",
+     "ru": "Античная медь",
+     "en": "Antique copper",
+     "hex": "#8E6046",
+     "img": null,
+     "note": ""
+    },
+    {
+     "id": "titanium",
+     "code": "UPL-WL-15",
+     "ru": "Титан",
+     "en": "Titanium",
+     "hex": "#7C8288",
+     "img": null,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "key": "back",
+   "label": "Задняя стена",
+   "labelEn": "Rear wall",
+   "prefix": "UPL-BK",
+   "items": [
+    {
+     "id": "steel",
+     "code": "UPL-BK-01",
+     "ru": "Нерж. сталь",
+     "en": "Stainless steel",
+     "hex": "#B9C0C4",
+     "img": null,
+     "note": ""
+    },
+    {
+     "id": "brushed",
+     "code": "UPL-BK-02",
+     "ru": "Нерж. сталь шлифованная",
+     "en": "Brushed stainless steel",
+     "hex": "#A8AFB4",
+     "img": null,
+     "note": ""
+    },
+    {
+     "id": "mirror",
+     "code": "UPL-BK-03",
+     "ru": "Нерж. сталь зеркальная",
+     "en": "Mirror stainless steel",
+     "hex": "#C9D3D6",
+     "img": null,
+     "note": ""
+    },
+    {
+     "id": "oak",
+     "code": "UPL-BK-04",
+     "ru": "Дуб",
+     "en": "Oak",
+     "hex": "#B08A5E",
+     "img": null,
+     "note": ""
+    },
+    {
+     "id": "walnut",
+     "code": "UPL-BK-05",
+     "ru": "Орех",
+     "en": "Walnut",
+     "hex": "#6B4A32",
+     "img": null,
+     "note": ""
+    },
+    {
+     "id": "lacquer",
+     "code": "UPL-BK-06",
+     "ru": "Лакокрасочное покрытие",
+     "en": "Lacquer",
+     "hex": "#E9E4DA",
+     "img": null,
+     "note": ""
+    },
+    {
+     "id": "graphite",
+     "code": "UPL-BK-07",
+     "ru": "Графит",
+     "en": "Graphite",
+     "hex": "#43474B",
+     "img": null,
+     "note": ""
+    },
+    {
+     "id": "black",
+     "code": "UPL-BK-08",
+     "ru": "Чёрный матовый",
+     "en": "Matte black",
+     "hex": "#1C1C1E",
+     "img": null,
+     "note": ""
+    },
+    {
+     "id": "gold",
+     "code": "UPL-BK-09",
+     "ru": "Золото",
+     "en": "Gold",
+     "hex": "#C9A961",
+     "img": null,
+     "note": ""
+    },
+    {
+     "id": "rose",
+     "code": "UPL-BK-10",
+     "ru": "Розовое золото",
+     "en": "Rose gold",
+     "hex": "#C89A86",
+     "img": null,
+     "note": ""
+    },
+    {
+     "id": "titan-gold",
+     "code": "UPL-BK-11",
+     "ru": "Титановое золото",
+     "en": "Titanium gold",
+     "hex": "#B79256",
+     "img": null,
+     "note": ""
+    },
+    {
+     "id": "champagne",
+     "code": "UPL-BK-12",
+     "ru": "Шампань",
+     "en": "Champagne",
+     "hex": "#C9B48C",
+     "img": null,
+     "note": ""
+    },
+    {
+     "id": "bronze",
+     "code": "UPL-BK-13",
+     "ru": "Бронза",
+     "en": "Bronze",
+     "hex": "#8A6A45",
+     "img": null,
+     "note": ""
+    },
+    {
+     "id": "copper",
+     "code": "UPL-BK-14",
+     "ru": "Античная медь",
+     "en": "Antique copper",
+     "hex": "#8E6046",
+     "img": null,
+     "note": ""
+    },
+    {
+     "id": "titanium",
+     "code": "UPL-BK-15",
+     "ru": "Титан",
+     "en": "Titanium",
+     "hex": "#7C8288",
+     "img": null,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "key": "floor",
+   "label": "Пол кабины",
+   "labelEn": "Cabin floor",
+   "prefix": "UPL-FL",
+   "items": [
+    {
+     "id": "granite",
+     "code": "UPL-FL-01",
+     "ru": "Гранит",
+     "en": "Granite",
+     "hex": "#6E6E6E",
+     "img": null,
+     "note": ""
+    },
+    {
+     "id": "marble",
+     "code": "UPL-FL-02",
+     "ru": "Мрамор",
+     "en": "Marble",
+     "hex": "#EDE9E3",
+     "img": null,
+     "note": ""
+    },
+    {
+     "id": "porcelain",
+     "code": "UPL-FL-03",
+     "ru": "Керамогранит",
+     "en": "Porcelain stoneware",
+     "hex": "#DCD6CC",
+     "img": null,
+     "note": ""
+    },
+    {
+     "id": "vinyl",
+     "code": "UPL-FL-04",
+     "ru": "ПВХ (винил)",
+     "en": "Vinyl",
+     "hex": "#3A3A3A",
+     "img": null,
+     "note": ""
+    },
+    {
+     "id": "oak",
+     "code": "UPL-FL-05",
+     "ru": "Дуб",
+     "en": "Oak",
+     "hex": "#B98A5A",
+     "img": null,
+     "note": ""
+    },
+    {
+     "id": "steel",
+     "code": "UPL-FL-06",
+     "ru": "Сталь",
+     "en": "Steel",
+     "hex": "#9AA0A4",
+     "img": null,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "key": "ceiling",
+   "label": "Потолок",
+   "labelEn": "Ceiling",
+   "prefix": "UPL-CL",
+   "items": [
+    {
+     "id": "flat",
+     "code": "UPL-CL-01",
+     "ru": "Сплошной потолок",
+     "en": "Solid ceiling",
+     "hex": "#D9D9D9",
+     "img": "parts/ceil-1.jpg",
+     "note": ""
+    },
+    {
+     "id": "coffer",
+     "code": "UPL-CL-02",
+     "ru": "Кессонный потолок",
+     "en": "Coffered ceiling",
+     "hex": "#C9C9C9",
+     "img": "parts/ceil-2.jpg",
+     "note": ""
+    },
+    {
+     "id": "led",
+     "code": "UPL-CL-03",
+     "ru": "Светопропускающая панель LED",
+     "en": "LED luminous panel",
+     "hex": "#FFF3D6",
+     "img": "parts/ceil-3.jpg",
+     "note": ""
+    },
+    {
+     "id": "spot",
+     "code": "UPL-CL-04",
+     "ru": "Точечные светильники",
+     "en": "Downlights",
+     "hex": "#EFEFEF",
+     "img": "parts/ceil-4.jpg",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "key": "temp",
+   "label": "Освещение",
+   "labelEn": "Lighting",
+   "prefix": "UPL-LT",
+   "items": [
+    {
+     "id": "warm",
+     "code": "UPL-LT-01",
+     "ru": "Тёплый свет 3000K",
+     "en": "Warm light 3000K",
+     "hex": "#FFD9A0",
+     "img": null,
+     "note": ""
+    },
+    {
+     "id": "neutral",
+     "code": "UPL-LT-02",
+     "ru": "Нейтральный свет 4000K",
+     "en": "Neutral light 4000K",
+     "hex": "#F2F2F2",
+     "img": null,
+     "note": ""
+    },
+    {
+     "id": "cool",
+     "code": "UPL-LT-03",
+     "ru": "Холодный свет 5700K",
+     "en": "Cool light 5700K",
+     "hex": "#D6E6FF",
+     "img": null,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "key": "door",
+   "label": "Дверь кабины",
+   "labelEn": "Car door",
+   "prefix": "UPL-DR",
+   "items": [
+    {
+     "id": "steel",
+     "code": "UPL-DR-01",
+     "ru": "Сталь",
+     "en": "Steel",
+     "hex": "#C2C7CB",
+     "img": "parts/door-1.jpg",
+     "note": ""
+    },
+    {
+     "id": "brushed",
+     "code": "UPL-DR-02",
+     "ru": "Сталь шлифованная",
+     "en": "Brushed steel",
+     "hex": "#A8AFB4",
+     "img": "parts/door-2.jpg",
+     "note": ""
+    },
+    {
+     "id": "black",
+     "code": "UPL-DR-03",
+     "ru": "Чёрный",
+     "en": "Black",
+     "hex": "#1C1C1E",
+     "img": "parts/door-3.jpg",
+     "note": ""
+    },
+    {
+     "id": "white",
+     "code": "UPL-DR-04",
+     "ru": "Белый",
+     "en": "White",
+     "hex": "#F2F0EC",
+     "img": "parts/door-4.jpg",
+     "note": ""
+    },
+    {
+     "id": "bronze",
+     "code": "UPL-DR-05",
+     "ru": "Бронза",
+     "en": "Bronze",
+     "hex": "#8A6A45",
+     "img": "parts/door-5.jpg",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "key": "rail",
+   "label": "Поручень",
+   "labelEn": "Handrail",
+   "prefix": "UPL-RL",
+   "items": [
+    {
+     "id": "none",
+     "code": "UPL-RL-01",
+     "ru": "Без поручня",
+     "en": "Without handrail",
+     "hex": "#FFFFFF",
+     "img": null,
+     "note": ""
+    },
+    {
+     "id": "steel",
+     "code": "UPL-RL-02",
+     "ru": "Сталь шлифованная",
+     "en": "Brushed steel",
+     "hex": "#A8AFB4",
+     "img": null,
+     "note": ""
+    },
+    {
+     "id": "black",
+     "code": "UPL-RL-03",
+     "ru": "Чёрный",
+     "en": "Black",
+     "hex": "#1C1C1E",
+     "img": null,
+     "note": ""
+    },
+    {
+     "id": "wood",
+     "code": "UPL-RL-04",
+     "ru": "Дерево",
+     "en": "Wood",
+     "hex": "#B08A5E",
+     "img": null,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "key": "skirt",
+   "label": "Плинтус",
+   "labelEn": "Skirting",
+   "prefix": "UPL-SK",
+   "items": [
+    {
+     "id": "none",
+     "code": "UPL-SK-01",
+     "ru": "Без плинтуса",
+     "en": "No skirting",
+     "hex": "#FFFFFF",
+     "img": null,
+     "note": ""
+    },
+    {
+     "id": "steel",
+     "code": "UPL-SK-02",
+     "ru": "Алюминий анодированный",
+     "en": "Anodised aluminium",
+     "hex": "#B9C0C4",
+     "img": null,
+     "note": ""
+    },
+    {
+     "id": "black",
+     "code": "UPL-SK-03",
+     "ru": "Чёрный",
+     "en": "Black",
+     "hex": "#1C1C1E",
+     "img": null,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "key": "panel",
+   "label": "Панель управления",
+   "labelEn": "Operating panel",
+   "prefix": "UPL-PN",
+   "items": [
+    {
+     "id": "std",
+     "code": "UPL-PN-01",
+     "ru": "Кнопочная панель",
+     "en": "Push-button panel",
+     "hex": "#9AA0A4",
+     "img": null,
+     "note": ""
+    },
+    {
+     "id": "touch",
+     "code": "UPL-PN-02",
+     "ru": "Сенсорная панель",
+     "en": "Touch panel",
+     "hex": "#2A2E33",
+     "img": null,
+     "note": ""
+    },
+    {
+     "id": "display",
+     "code": "UPL-PN-03",
+     "ru": "Панель с дисплеем",
+     "en": "Panel with display",
+     "hex": "#111318",
+     "img": null,
+     "note": ""
+    }
+   ]
+  }
+ ]
+}

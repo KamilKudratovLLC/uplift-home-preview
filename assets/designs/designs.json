@@ -1,0 +1,996 @@
+{
+ "generated": "2026-12-22",
+ "source": "Каталог пассажирских лифтов, модели FS-P001…FS-P045",
+ "designs": [
+  {
+   "id": "d01",
+   "code": "FS-P001",
+   "n": 1,
+   "name": "01 · Hairline stainless steel + acrylic",
+   "nameEn": "Hairline stainless steel + acrylic",
+   "patch": {
+    "walls": "brushed",
+    "back": "brushed",
+    "floor": "vinyl",
+    "ceiling": "led",
+    "temp": "neutral",
+    "door": "brushed"
+   },
+   "spec": {
+    "ceiling": "Hairline stainless steel + acrylic",
+    "side": "Hairline stainless steel",
+    "rear": "Hairline stainless steel",
+    "door": "Hairline stainless steel",
+    "floor": "PVC / marble"
+   }
+  },
+  {
+   "id": "d02",
+   "code": "FS-P002",
+   "n": 2,
+   "name": "02 · Stainless steel frame, acrylic luminous panel, LED do",
+   "nameEn": "Stainless steel frame, acrylic luminous panel, LED downlight",
+   "patch": {
+    "walls": "mirror",
+    "back": "mirror",
+    "floor": "vinyl",
+    "ceiling": "spot",
+    "temp": "neutral",
+    "door": "brushed"
+   },
+   "spec": {
+    "ceiling": "Stainless steel frame, acrylic luminous panel, LED downlight",
+    "side": "Hairline stainless steel, mirror stainless steel",
+    "rear": "Hairline stainless steel, mirror stainless steel",
+    "door": "Hairline stainless steel",
+    "floor": "PVC / marble"
+   }
+  },
+  {
+   "id": "d03",
+   "code": "FS-P003",
+   "n": 3,
+   "name": "03 · Hairline stainless steel mirror, acrylic panel",
+   "nameEn": "Hairline stainless steel mirror, acrylic panel",
+   "patch": {
+    "walls": "mirror",
+    "back": "mirror",
+    "floor": "vinyl",
+    "ceiling": "led",
+    "temp": "neutral",
+    "door": "brushed"
+   },
+   "spec": {
+    "ceiling": "Hairline stainless steel mirror, acrylic panel",
+    "side": "Hairline stainless steel with hairline stainless steel mirror",
+    "rear": "Hairline stainless steel with hairline stainless steel mirror",
+    "door": "Hairline stainless steel",
+    "floor": "PVC / marble"
+   }
+  },
+  {
+   "id": "d04",
+   "code": "FS-P004",
+   "n": 4,
+   "name": "04 · Hairline stainless steel with acrylic panel, LED tube",
+   "nameEn": "Hairline stainless steel with acrylic panel, LED tube light",
+   "patch": {
+    "walls": "brushed",
+    "back": "brushed",
+    "floor": "vinyl",
+    "ceiling": "led",
+    "temp": "neutral",
+    "door": "brushed"
+   },
+   "spec": {
+    "ceiling": "Hairline stainless steel with acrylic panel, LED tube light",
+    "side": "Hairline stainless steel",
+    "rear": "Hairline stainless steel",
+    "door": "Hairline stainless steel",
+    "floor": "PVC / marble"
+   }
+  },
+  {
+   "id": "d05",
+   "code": "FS-P005",
+   "n": 5,
+   "name": "05 · Mirror stainless steel, acrylic light-shading board, ",
+   "nameEn": "Mirror stainless steel, acrylic light-shading board, tube light",
+   "patch": {
+    "walls": "brushed",
+    "back": "brushed",
+    "floor": "vinyl",
+    "ceiling": "led",
+    "temp": "neutral",
+    "door": "brushed"
+   },
+   "spec": {
+    "ceiling": "Mirror stainless steel, acrylic light-shading board, tube light",
+    "side": "Hairline stainless steel",
+    "rear": "Hairline stainless steel",
+    "door": "Hairline stainless steel",
+    "floor": "PVC / marble"
+   }
+  },
+  {
+   "id": "d06",
+   "code": "FS-P006",
+   "n": 6,
+   "name": "06 · Hairline stainless steel, acrylic decoration, transpa",
+   "nameEn": "Hairline stainless steel, acrylic decoration, transparent organic lamp post",
+   "patch": {
+    "walls": "mirror",
+    "back": "mirror",
+    "floor": "vinyl",
+    "ceiling": "led",
+    "temp": "neutral",
+    "door": "brushed"
+   },
+   "spec": {
+    "ceiling": "Hairline stainless steel, acrylic decoration, transparent organic lamp post",
+    "side": "Hairline stainless steel, mirror stainless steel",
+    "rear": "Hairline stainless steel, mirror stainless steel",
+    "door": "Hairline stainless steel",
+    "floor": "PVC / marble"
+   }
+  },
+  {
+   "id": "d07",
+   "code": "FS-P007",
+   "n": 7,
+   "name": "07 · Mirror stainless steel, acrylic decoration, LED tube ",
+   "nameEn": "Mirror stainless steel, acrylic decoration, LED tube light",
+   "patch": {
+    "walls": "mirror",
+    "back": "mirror",
+    "floor": "vinyl",
+    "ceiling": "led",
+    "temp": "neutral",
+    "door": "brushed"
+   },
+   "spec": {
+    "ceiling": "Mirror stainless steel, acrylic decoration, LED tube light",
+    "side": "Hairline stainless steel, mirror etched stainless steel",
+    "rear": "Hairline stainless steel, mirror etched stainless steel",
+    "door": "Hairline stainless steel",
+    "floor": "PVC / marble"
+   }
+  },
+  {
+   "id": "d08",
+   "code": "FS-P008",
+   "n": 8,
+   "name": "08 · Stainless steel frame, LED tube light",
+   "nameEn": "Stainless steel frame, LED tube light",
+   "patch": {
+    "walls": "brushed",
+    "back": "brushed",
+    "floor": "vinyl",
+    "ceiling": "led",
+    "temp": "neutral",
+    "door": "brushed"
+   },
+   "spec": {
+    "ceiling": "Stainless steel frame, LED tube light",
+    "side": "Hairline stainless steel",
+    "rear": "Hairline stainless steel",
+    "door": "Hairline stainless steel",
+    "floor": "PVC / marble"
+   }
+  },
+  {
+   "id": "d09",
+   "code": "FS-P009",
+   "n": 9,
+   "name": "09 · Stainless steel frame, acrylic light panel, LED downl",
+   "nameEn": "Stainless steel frame, acrylic light panel, LED downlight",
+   "patch": {
+    "walls": "brushed",
+    "back": "mirror",
+    "floor": "vinyl",
+    "ceiling": "spot",
+    "temp": "neutral",
+    "door": "brushed"
+   },
+   "spec": {
+    "ceiling": "Stainless steel frame, acrylic light panel, LED downlight",
+    "side": "Hairline stainless steel",
+    "rear": "Fingerprint-resistant stainless steel with mirror-finish stainless steel",
+    "door": "Hairline stainless steel",
+    "floor": "PVC / marble"
+   }
+  },
+  {
+   "id": "d10",
+   "code": "FS-P010",
+   "n": 10,
+   "name": "10 · Hairline stainless steel with acrylic panel",
+   "nameEn": "Hairline stainless steel with acrylic panel",
+   "patch": {
+    "walls": "mirror",
+    "back": "mirror",
+    "floor": "vinyl",
+    "ceiling": "led",
+    "temp": "neutral",
+    "door": "brushed"
+   },
+   "spec": {
+    "ceiling": "Hairline stainless steel with acrylic panel",
+    "side": "Hairline stainless steel with mirror finish stainless steel",
+    "rear": "Hairline stainless steel with mirror finish stainless steel",
+    "door": "Hairline stainless steel",
+    "floor": "PVC / marble"
+   }
+  },
+  {
+   "id": "d11",
+   "code": "FS-P011",
+   "n": 11,
+   "name": "11 · Mirror stainless steel roof, acrylic transparent boar",
+   "nameEn": "Mirror stainless steel roof, acrylic transparent board, LED tube light",
+   "patch": {
+    "walls": "brushed",
+    "back": "mirror",
+    "floor": "vinyl",
+    "ceiling": "led",
+    "temp": "neutral",
+    "door": "brushed"
+   },
+   "spec": {
+    "ceiling": "Mirror stainless steel roof, acrylic transparent board, LED tube light",
+    "side": "Hairline stainless steel",
+    "rear": "Hairline stainless steel mirror etching",
+    "door": "Hairline stainless steel",
+    "floor": "PVC / marble"
+   }
+  },
+  {
+   "id": "d12",
+   "code": "FS-P012",
+   "n": 12,
+   "name": "12 · Hairline stainless steel with acrylic panel",
+   "nameEn": "Hairline stainless steel with acrylic panel",
+   "patch": {
+    "walls": "brushed",
+    "back": "mirror",
+    "floor": "vinyl",
+    "ceiling": "led",
+    "temp": "neutral",
+    "door": "brushed"
+   },
+   "spec": {
+    "ceiling": "Hairline stainless steel with acrylic panel",
+    "side": "Hairline stainless steel",
+    "rear": "Hairline stainless steel with mirror etching",
+    "door": "Hairline stainless steel",
+    "floor": "PVC / marble"
+   }
+  },
+  {
+   "id": "d13",
+   "code": "FS-P013",
+   "n": 13,
+   "name": "13 · Hairline stainless steel, LED tube light",
+   "nameEn": "Hairline stainless steel, LED tube light",
+   "patch": {
+    "walls": "brushed",
+    "back": "mirror",
+    "floor": "vinyl",
+    "ceiling": "led",
+    "temp": "neutral",
+    "door": "brushed"
+   },
+   "spec": {
+    "ceiling": "Hairline stainless steel, LED tube light",
+    "side": "Hairline stainless steel",
+    "rear": "Hairline stainless steel mirror etching",
+    "door": "Hairline stainless steel",
+    "floor": "PVC / marble"
+   }
+  },
+  {
+   "id": "d14",
+   "code": "FS-P014",
+   "n": 14,
+   "name": "14 · Stainless steel and acrylic lamp post",
+   "nameEn": "Stainless steel and acrylic lamp post",
+   "patch": {
+    "walls": "brushed",
+    "back": "mirror",
+    "floor": "vinyl",
+    "ceiling": "led",
+    "temp": "neutral",
+    "door": "brushed"
+   },
+   "spec": {
+    "ceiling": "Stainless steel and acrylic lamp post",
+    "side": "Hairline stainless steel",
+    "rear": "Mirror etching",
+    "door": "Hair pattern etching",
+    "floor": "PVC / marble"
+   }
+  },
+  {
+   "id": "d15",
+   "code": "FS-P015",
+   "n": 15,
+   "name": "15 · Stainless steel and acrylic lamp post",
+   "nameEn": "Stainless steel and acrylic lamp post",
+   "patch": {
+    "walls": "brushed",
+    "back": "mirror",
+    "floor": "vinyl",
+    "ceiling": "led",
+    "temp": "neutral",
+    "door": "brushed"
+   },
+   "spec": {
+    "ceiling": "Stainless steel and acrylic lamp post",
+    "side": "Hairline stainless steel",
+    "rear": "Mirror etching",
+    "door": "Hair pattern etching",
+    "floor": "PVC / marble"
+   }
+  },
+  {
+   "id": "d16",
+   "code": "FS-P016",
+   "n": 16,
+   "name": "16 · Painted steel frame, acrylic",
+   "nameEn": "Painted steel frame, acrylic",
+   "patch": {
+    "walls": "black",
+    "back": "black",
+    "floor": "vinyl",
+    "ceiling": "led",
+    "temp": "neutral",
+    "door": "brushed"
+   },
+   "spec": {
+    "ceiling": "Painted steel frame, acrylic",
+    "side": "Black titanium mirror etched with hairline stainless steel",
+    "rear": "Black titanium stainless steel mirror etched with hairline stainless steel",
+    "door": "Hairline stainless steel",
+    "floor": "PVC / marble"
+   }
+  },
+  {
+   "id": "d17",
+   "code": "FS-P017",
+   "n": 17,
+   "name": "17 · Titanium зеркальная сталь, LED downlight, curved acry",
+   "nameEn": "Titanium mirror stainless steel, LED downlight, curved acrylic lighting design",
+   "patch": {
+    "walls": "titanium",
+    "back": "titanium",
+    "floor": "vinyl",
+    "ceiling": "spot",
+    "temp": "neutral",
+    "door": "brushed"
+   },
+   "spec": {
+    "ceiling": "Titanium mirror stainless steel, LED downlight, curved acrylic lighting design",
+    "side": "Titanium etched stainless steel, titanium mirror stainless steel, titanium stainless steel decorative strip",
+    "rear": "Titanium etched stainless steel, titanium mirror stainless steel, titanium stainless steel decorative strip",
+    "door": "Titanium stainless steel",
+    "floor": "PVC / marble"
+   }
+  },
+  {
+   "id": "d18",
+   "code": "FS-P018",
+   "n": 18,
+   "name": "18 · Titanium зеркальная сталь, LED downlight, curved acry",
+   "nameEn": "Titanium mirror stainless steel, LED downlight, curved acrylic lighting design",
+   "patch": {
+    "walls": "titanium",
+    "back": "titanium",
+    "floor": "vinyl",
+    "ceiling": "spot",
+    "temp": "neutral",
+    "door": "brushed"
+   },
+   "spec": {
+    "ceiling": "Titanium mirror stainless steel, LED downlight, curved acrylic lighting design",
+    "side": "Titanium etched stainless steel, titanium mirror stainless steel, titanium stainless steel decorative strip",
+    "rear": "Titanium etched stainless steel, titanium mirror stainless steel, titanium stainless steel decorative strip",
+    "door": "Titanium stainless steel",
+    "floor": "PVC / marble"
+   }
+  },
+  {
+   "id": "d19",
+   "code": "FS-P019",
+   "n": 19,
+   "name": "19 · Mirror stainless steel, acrylic semi-transparent pane",
+   "nameEn": "Mirror stainless steel, acrylic semi-transparent panel, LED downlight",
+   "patch": {
+    "walls": "mirror",
+    "back": "mirror",
+    "floor": "vinyl",
+    "ceiling": "spot",
+    "temp": "warm",
+    "door": "brushed"
+   },
+   "spec": {
+    "ceiling": "Mirror stainless steel, acrylic semi-transparent panel, LED downlight",
+    "side": "Mirror stainless steel, wood grain steel plate",
+    "rear": "Mirror stainless steel, wood grain steel plate",
+    "door": "Hairline stainless steel",
+    "floor": "PVC / marble"
+   }
+  },
+  {
+   "id": "d20",
+   "code": "FS-P020",
+   "n": 20,
+   "name": "20 · Rose gold зеркальная сталь frame, acrylic transparent",
+   "nameEn": "Rose gold mirror stainless steel frame, acrylic transparent board, LED tube light",
+   "patch": {
+    "walls": "rose",
+    "back": "rose",
+    "floor": "vinyl",
+    "ceiling": "led",
+    "temp": "warm",
+    "door": "bronze"
+   },
+   "spec": {
+    "ceiling": "Rose gold mirror stainless steel frame, acrylic transparent board, LED tube light",
+    "side": "Rose gold patterned stainless steel, rose gold mirrored stainless steel",
+    "rear": "Rose gold patterned stainless steel, rose gold mirrored stainless steel",
+    "door": "Rose gold stainless steel",
+    "floor": "PVC / marble"
+   }
+  },
+  {
+   "id": "d21",
+   "code": "FS-P021",
+   "n": 21,
+   "name": "21 · Bronze зеркальная сталь with hidden light strip",
+   "nameEn": "Bronze mirror stainless steel with hidden light strip",
+   "patch": {
+    "walls": "bronze",
+    "back": "copper",
+    "floor": "vinyl",
+    "ceiling": "led",
+    "temp": "warm",
+    "door": "bronze"
+   },
+   "spec": {
+    "ceiling": "Bronze mirror stainless steel with hidden light strip",
+    "side": "Stainless steel with central linear grain and bronze mirror-finished stainless steel on both sides",
+    "rear": "Brass hairline stainless steel, natural brushed matte finish",
+    "door": "Bronze stainless steel",
+    "floor": "PVC / marble"
+   }
+  },
+  {
+   "id": "d22",
+   "code": "FS-P022",
+   "n": 22,
+   "name": "22 · Steel plate paint, bronze stainless steel frame, hidd",
+   "nameEn": "Steel plate paint, bronze stainless steel frame, hidden light strip, LED tube light",
+   "patch": {
+    "walls": "titanium",
+    "back": "copper",
+    "floor": "vinyl",
+    "ceiling": "led",
+    "temp": "warm",
+    "door": "bronze"
+   },
+   "spec": {
+    "ceiling": "Steel plate paint, bronze stainless steel frame, hidden light strip, LED tube light",
+    "side": "Marble veneer, wood grain veneer, bronze mirror stainless steel, hidden light strip, titanium alloy decorative strip",
+    "rear": "Copper stainless steel with coloured steel plate and invisible light strip",
+    "door": "Bronze stainless steel",
+    "floor": "PVC / marble"
+   }
+  },
+  {
+   "id": "d23",
+   "code": "FS-P023",
+   "n": 23,
+   "name": "23 · Rose gold stainless steel",
+   "nameEn": "Rose gold stainless steel",
+   "patch": {
+    "walls": "rose",
+    "back": "rose",
+    "floor": "vinyl",
+    "ceiling": "flat",
+    "temp": "warm",
+    "door": "bronze"
+   },
+   "spec": {
+    "ceiling": "Rose gold stainless steel",
+    "side": "Rose gold stainless steel",
+    "rear": "Rose gold stainless steel with mirror etching",
+    "door": "Rose gold stainless steel",
+    "floor": "PVC / marble"
+   }
+  },
+  {
+   "id": "d24",
+   "code": "FS-P024",
+   "n": 24,
+   "name": "24 · Yellow titanium stainless steel with acrylic panel",
+   "nameEn": "Yellow titanium stainless steel with acrylic panel",
+   "patch": {
+    "walls": "titan-gold",
+    "back": "titan-gold",
+    "floor": "vinyl",
+    "ceiling": "led",
+    "temp": "warm",
+    "door": "bronze"
+   },
+   "spec": {
+    "ceiling": "Yellow titanium stainless steel with acrylic panel",
+    "side": "Yellow titanium with mirror etching",
+    "rear": "Yellow titanium gold added to mirror etching",
+    "door": "Yellow titanium gold",
+    "floor": "PVC / marble"
+   }
+  },
+  {
+   "id": "d25",
+   "code": "FS-P025",
+   "n": 25,
+   "name": "25 · Yellow titanium gold and acrylic panel",
+   "nameEn": "Yellow titanium gold and acrylic panel",
+   "patch": {
+    "walls": "titan-gold",
+    "back": "titan-gold",
+    "floor": "vinyl",
+    "ceiling": "led",
+    "temp": "warm",
+    "door": "brushed"
+   },
+   "spec": {
+    "ceiling": "Yellow titanium gold and acrylic panel",
+    "side": "Yellow titanium mirror stainless steel with mirror etching",
+    "rear": "Yellow titanium mirror stainless steel with mirror etching",
+    "door": "Yellow titanium stainless steel",
+    "floor": "PVC / marble"
+   }
+  },
+  {
+   "id": "d26",
+   "code": "FS-P026",
+   "n": 26,
+   "name": "26 · Yellow titanium gold and acrylic panel",
+   "nameEn": "Yellow titanium gold and acrylic panel",
+   "patch": {
+    "walls": "titan-gold",
+    "back": "titan-gold",
+    "floor": "vinyl",
+    "ceiling": "led",
+    "temp": "warm",
+    "door": "brushed"
+   },
+   "spec": {
+    "ceiling": "Yellow titanium gold and acrylic panel",
+    "side": "Yellow titanium mirror stainless steel with mirror etching",
+    "rear": "Yellow titanium mirror stainless steel with mirror etching",
+    "door": "Yellow titanium stainless steel",
+    "floor": "PVC / marble"
+   }
+  },
+  {
+   "id": "d27",
+   "code": "FS-P027",
+   "n": 27,
+   "name": "27 · Yellow titanium with hidden light strip",
+   "nameEn": "Yellow titanium with hidden light strip",
+   "patch": {
+    "walls": "titan-gold",
+    "back": "titanium",
+    "floor": "vinyl",
+    "ceiling": "led",
+    "temp": "warm",
+    "door": "brushed"
+   },
+   "spec": {
+    "ceiling": "Yellow titanium with hidden light strip",
+    "side": "Yellow titanium stainless steel with antique copper stainless steel etching",
+    "rear": "Mirror finish, etching, titanium gold",
+    "door": "Yellow titanium stainless steel",
+    "floor": "PVC / marble"
+   }
+  },
+  {
+   "id": "d28",
+   "code": "FS-P028",
+   "n": 28,
+   "name": "28 · Yellow titanium stainless steel with acrylic lamp tub",
+   "nameEn": "Yellow titanium stainless steel with acrylic lamp tube",
+   "patch": {
+    "walls": "titan-gold",
+    "back": "titan-gold",
+    "floor": "vinyl",
+    "ceiling": "led",
+    "temp": "warm",
+    "door": "brushed"
+   },
+   "spec": {
+    "ceiling": "Yellow titanium stainless steel with acrylic lamp tube",
+    "side": "Matte yellow titanium stainless steel etching",
+    "rear": "Yellow titanium gold stainless steel etching",
+    "door": "Matte yellow titanium stainless steel",
+    "floor": "PVC / marble"
+   }
+  },
+  {
+   "id": "d29",
+   "code": "FS-P029",
+   "n": 29,
+   "name": "29 · Bronze stainless steel with concealed light strip",
+   "nameEn": "Bronze stainless steel with concealed light strip",
+   "patch": {
+    "walls": "bronze",
+    "back": "bronze",
+    "floor": "vinyl",
+    "ceiling": "led",
+    "temp": "warm",
+    "door": "bronze"
+   },
+   "spec": {
+    "ceiling": "Bronze stainless steel with concealed light strip",
+    "side": "Bronze stainless steel with mirror etching",
+    "rear": "Bronze stainless steel with mirror etching",
+    "door": "Bronze stainless steel",
+    "floor": "PVC / marble"
+   }
+  },
+  {
+   "id": "d30",
+   "code": "FS-P030",
+   "n": 30,
+   "name": "30 · Bronze зеркальная сталь with acrylic panel",
+   "nameEn": "Bronze mirror stainless steel with acrylic panel",
+   "patch": {
+    "walls": "titan-gold",
+    "back": "titan-gold",
+    "floor": "vinyl",
+    "ceiling": "led",
+    "temp": "warm",
+    "door": "bronze"
+   },
+   "spec": {
+    "ceiling": "Bronze mirror stainless steel with acrylic panel",
+    "side": "Yellow titanium gold with antique copper stainless steel etching",
+    "rear": "Yellow titanium gold with antique copper stainless steel etching",
+    "door": "Bronze stainless steel",
+    "floor": "PVC / marble"
+   }
+  },
+  {
+   "id": "d31",
+   "code": "FS-P031",
+   "n": 31,
+   "name": "31 · Yellow titanium gold stainless steel with acrylic pan",
+   "nameEn": "Yellow titanium gold stainless steel with acrylic panel",
+   "patch": {
+    "walls": "titan-gold",
+    "back": "titan-gold",
+    "floor": "vinyl",
+    "ceiling": "led",
+    "temp": "warm",
+    "door": "brushed"
+   },
+   "spec": {
+    "ceiling": "Yellow titanium gold stainless steel with acrylic panel",
+    "side": "Yellow titanium mirror etching",
+    "rear": "Yellow titanium mirror etching",
+    "door": "Yellow titanium stainless steel",
+    "floor": "PVC / marble"
+   }
+  },
+  {
+   "id": "d32",
+   "code": "FS-P032",
+   "n": 32,
+   "name": "32 · Copper stainless steel with light strip",
+   "nameEn": "Copper stainless steel with light strip",
+   "patch": {
+    "walls": "bronze",
+    "back": "bronze",
+    "floor": "vinyl",
+    "ceiling": "led",
+    "temp": "warm",
+    "door": "bronze"
+   },
+   "spec": {
+    "ceiling": "Copper stainless steel with light strip",
+    "side": "Bronze stainless steel with mirror finish",
+    "rear": "Bronze stainless steel with mirror etching",
+    "door": "Bronze stainless steel",
+    "floor": "PVC / marble"
+   }
+  },
+  {
+   "id": "d33",
+   "code": "FS-P033",
+   "n": 33,
+   "name": "33 · Yellow titanium stainless steel",
+   "nameEn": "Yellow titanium stainless steel",
+   "patch": {
+    "walls": "titan-gold",
+    "back": "titan-gold",
+    "floor": "vinyl",
+    "ceiling": "flat",
+    "temp": "neutral",
+    "door": "brushed"
+   },
+   "spec": {
+    "ceiling": "Yellow titanium stainless steel",
+    "side": "Matte yellow titanium with mirror etching",
+    "rear": "Matte yellow titanium with mirror etching",
+    "door": "Matte yellow titanium stainless steel",
+    "floor": "PVC / marble"
+   }
+  },
+  {
+   "id": "d34",
+   "code": "FS-P034",
+   "n": 34,
+   "name": "34 · Rose gold and acrylic panel",
+   "nameEn": "Rose gold and acrylic panel",
+   "patch": {
+    "walls": "rose",
+    "back": "rose",
+    "floor": "vinyl",
+    "ceiling": "led",
+    "temp": "warm",
+    "door": "bronze"
+   },
+   "spec": {
+    "ceiling": "Rose gold and acrylic panel",
+    "side": "Rose gold with mirrored stainless steel",
+    "rear": "Rose gold with mirror etching",
+    "door": "Rose gold",
+    "floor": "PVC / marble"
+   }
+  },
+  {
+   "id": "d35",
+   "code": "FS-P035",
+   "n": 35,
+   "name": "35 · Rose gold and acrylic panel",
+   "nameEn": "Rose gold and acrylic panel",
+   "patch": {
+    "walls": "rose",
+    "back": "rose",
+    "floor": "vinyl",
+    "ceiling": "led",
+    "temp": "warm",
+    "door": "bronze"
+   },
+   "spec": {
+    "ceiling": "Rose gold and acrylic panel",
+    "side": "Rose gold with mirrored stainless steel",
+    "rear": "Rose gold with mirror etching",
+    "door": "Rose gold stainless steel",
+    "floor": "PVC / marble"
+   }
+  },
+  {
+   "id": "d36",
+   "code": "FS-P036",
+   "n": 36,
+   "name": "36 · Yellow titanium gold and acrylic panel",
+   "nameEn": "Yellow titanium gold and acrylic panel",
+   "patch": {
+    "walls": "titan-gold",
+    "back": "titan-gold",
+    "floor": "vinyl",
+    "ceiling": "led",
+    "temp": "warm",
+    "door": "brushed"
+   },
+   "spec": {
+    "ceiling": "Yellow titanium gold and acrylic panel",
+    "side": "Yellow titanium with mirror etching",
+    "rear": "Yellow titanium with mirror etching",
+    "door": "Yellow titanium stainless steel",
+    "floor": "PVC / marble"
+   }
+  },
+  {
+   "id": "d37",
+   "code": "FS-P037",
+   "n": 37,
+   "name": "37 · Yellow titanium gold stainless steel with acrylic pan",
+   "nameEn": "Yellow titanium gold stainless steel with acrylic panel",
+   "patch": {
+    "walls": "titan-gold",
+    "back": "titan-gold",
+    "floor": "vinyl",
+    "ceiling": "led",
+    "temp": "warm",
+    "door": "brushed"
+   },
+   "spec": {
+    "ceiling": "Yellow titanium gold stainless steel with acrylic panel",
+    "side": "Yellow titanium stainless steel with mirror etching",
+    "rear": "Yellow titanium stainless steel with mirror etching",
+    "door": "Yellow titanium stainless steel",
+    "floor": "PVC / marble"
+   }
+  },
+  {
+   "id": "d38",
+   "code": "FS-P038",
+   "n": 38,
+   "name": "38 · Bronze stainless steel with acrylic panel",
+   "nameEn": "Bronze stainless steel with acrylic panel",
+   "patch": {
+    "walls": "bronze",
+    "back": "bronze",
+    "floor": "vinyl",
+    "ceiling": "led",
+    "temp": "warm",
+    "door": "bronze"
+   },
+   "spec": {
+    "ceiling": "Bronze stainless steel with acrylic panel",
+    "side": "Bronze stainless steel with mirror finish",
+    "rear": "Bronze stainless steel with mirror etching",
+    "door": "Bronze stainless steel",
+    "floor": "PVC / marble"
+   }
+  },
+  {
+   "id": "d39",
+   "code": "FS-P039",
+   "n": 39,
+   "name": "39 · Yellow titanium gold stainless steel with acrylic pan",
+   "nameEn": "Yellow titanium gold stainless steel with acrylic panel",
+   "patch": {
+    "walls": "titan-gold",
+    "back": "titan-gold",
+    "floor": "vinyl",
+    "ceiling": "led",
+    "temp": "warm",
+    "door": "bronze"
+   },
+   "spec": {
+    "ceiling": "Yellow titanium gold stainless steel with acrylic panel",
+    "side": "Yellow titanium mirror etching",
+    "rear": "Yellow titanium mirror etching",
+    "door": "Yellow titanium gold",
+    "floor": "PVC / marble"
+   }
+  },
+  {
+   "id": "d40",
+   "code": "FS-P040",
+   "n": 40,
+   "name": "40 · Bronze stainless steel with acrylic panel",
+   "nameEn": "Bronze stainless steel with acrylic panel",
+   "patch": {
+    "walls": "bronze",
+    "back": "bronze",
+    "floor": "vinyl",
+    "ceiling": "led",
+    "temp": "warm",
+    "door": "bronze"
+   },
+   "spec": {
+    "ceiling": "Bronze stainless steel with acrylic panel",
+    "side": "Bronze stainless steel mirror etching",
+    "rear": "Bronze stainless steel mirror etching",
+    "door": "Bronze stainless steel",
+    "floor": "PVC / marble"
+   }
+  },
+  {
+   "id": "d41",
+   "code": "FS-P041",
+   "n": 41,
+   "name": "41 · Champagne gold stainless steel with acrylic panel",
+   "nameEn": "Champagne gold stainless steel with acrylic panel",
+   "patch": {
+    "walls": "champagne",
+    "back": "champagne",
+    "floor": "vinyl",
+    "ceiling": "led",
+    "temp": "warm",
+    "door": "bronze"
+   },
+   "spec": {
+    "ceiling": "Champagne gold stainless steel with acrylic panel",
+    "side": "Champagne gold with mirror finish",
+    "rear": "Champagne gold mirror etching",
+    "door": "Champagne gold",
+    "floor": "PVC / marble"
+   }
+  },
+  {
+   "id": "d42",
+   "code": "FS-P042",
+   "n": 42,
+   "name": "42 · Bronze stainless steel with acrylic panel",
+   "nameEn": "Bronze stainless steel with acrylic panel",
+   "patch": {
+    "walls": "copper",
+    "back": "copper",
+    "floor": "vinyl",
+    "ceiling": "led",
+    "temp": "warm",
+    "door": "bronze"
+   },
+   "spec": {
+    "ceiling": "Bronze stainless steel with acrylic panel",
+    "side": "Mirror etching of antique copper and stainless steel with hair patterns",
+    "rear": "Etching of antique copper and hairline stainless steel",
+    "door": "Bronze stainless steel",
+    "floor": "PVC / marble"
+   }
+  },
+  {
+   "id": "d43",
+   "code": "FS-P043",
+   "n": 43,
+   "name": "43 · Bronze and acrylic panels",
+   "nameEn": "Bronze and acrylic panels",
+   "patch": {
+    "walls": "bronze",
+    "back": "bronze",
+    "floor": "vinyl",
+    "ceiling": "led",
+    "temp": "warm",
+    "door": "bronze"
+   },
+   "spec": {
+    "ceiling": "Bronze and acrylic panels",
+    "side": "Bronze stainless steel",
+    "rear": "Bronze stainless steel etching",
+    "door": "Antique copper etching",
+    "floor": "PVC / marble"
+   }
+  },
+  {
+   "id": "d44",
+   "code": "FS-P044",
+   "n": 44,
+   "name": "44 · Spray stainless steel, return light, LED light",
+   "nameEn": "Spray stainless steel, return light, LED light",
+   "patch": {
+    "walls": "rose",
+    "back": "rose",
+    "floor": "vinyl",
+    "ceiling": "led",
+    "temp": "warm",
+    "door": "bronze"
+   },
+   "spec": {
+    "ceiling": "Spray stainless steel, return light, LED light",
+    "side": "Rose gold mirror etched stainless steel, rose gold stainless steel, rose gold stainless steel strip",
+    "rear": "Rose gold mirror etched stainless steel, rose gold stainless steel, rose gold stainless steel strip",
+    "door": "Rose gold etched stainless steel",
+    "floor": "PVC / marble"
+   }
+  },
+  {
+   "id": "d45",
+   "code": "FS-P045",
+   "n": 45,
+   "name": "45 · Yellow titanium mirror with tube light",
+   "nameEn": "Yellow titanium mirror with tube light",
+   "patch": {
+    "walls": "titan-gold",
+    "back": "titan-gold",
+    "floor": "vinyl",
+    "ceiling": "led",
+    "temp": "neutral",
+    "door": "brushed"
+   },
+   "spec": {
+    "ceiling": "Yellow titanium mirror with tube light",
+    "side": "Yellow titanium mirror etching",
+    "rear": "Yellow titanium mirror etching",
+    "door": "Yellow titanium etching",
+    "floor": "PVC / marble"
+   }
+  }
+ ]
+}

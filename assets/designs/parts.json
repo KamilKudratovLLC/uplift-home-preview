@@ -32,7 +32,7 @@
     {
      "id": "steel",
      "code": "UPL-WL-01",
-     "ru": "Нерж. сталь",
+     "ru": "Нержавеющая сталь",
      "en": "Stainless steel",
      "hex": "#B9C0C4",
      "img": null,
@@ -41,8 +41,8 @@
     {
      "id": "brushed",
      "code": "UPL-WL-02",
-     "ru": "Нерж. сталь шлифованная",
-     "en": "Brushed stainless steel",
+     "ru": "Шлифованная сталь",
+     "en": "Brushed steel",
      "hex": "#A8AFB4",
      "img": null,
      "note": ""
@@ -50,8 +50,8 @@
     {
      "id": "mirror",
      "code": "UPL-WL-03",
-     "ru": "Нерж. сталь зеркальная",
-     "en": "Mirror stainless steel",
+     "ru": "Зеркало",
+     "en": "Mirror",
      "hex": "#C9D3D6",
      "img": null,
      "note": ""
@@ -59,8 +59,8 @@
     {
      "id": "oak",
      "code": "UPL-WL-04",
-     "ru": "Дуб",
-     "en": "Oak",
+     "ru": "Шпон дуба",
+     "en": "Oak veneer",
      "hex": "#B08A5E",
      "img": null,
      "note": ""
@@ -68,8 +68,8 @@
     {
      "id": "walnut",
      "code": "UPL-WL-05",
-     "ru": "Орех",
-     "en": "Walnut",
+     "ru": "Шпон ореха",
+     "en": "Walnut veneer",
      "hex": "#6B4A32",
      "img": null,
      "note": ""
@@ -77,8 +77,8 @@
     {
      "id": "lacquer",
      "code": "UPL-WL-06",
-     "ru": "Лакокрасочное покрытие",
-     "en": "Lacquer",
+     "ru": "Лак слоновая кость",
+     "en": "Ivory lacquer",
      "hex": "#E9E4DA",
      "img": null,
      "note": ""
@@ -175,7 +175,7 @@
     {
      "id": "steel",
      "code": "UPL-BK-01",
-     "ru": "Нерж. сталь",
+     "ru": "Нержавеющая сталь",
      "en": "Stainless steel",
      "hex": "#B9C0C4",
      "img": null,
@@ -184,8 +184,8 @@
     {
      "id": "brushed",
      "code": "UPL-BK-02",
-     "ru": "Нерж. сталь шлифованная",
-     "en": "Brushed stainless steel",
+     "ru": "Шлифованная сталь",
+     "en": "Brushed steel",
      "hex": "#A8AFB4",
      "img": null,
      "note": ""
@@ -193,8 +193,8 @@
     {
      "id": "mirror",
      "code": "UPL-BK-03",
-     "ru": "Нерж. сталь зеркальная",
-     "en": "Mirror stainless steel",
+     "ru": "Зеркало",
+     "en": "Mirror",
      "hex": "#C9D3D6",
      "img": null,
      "note": ""
@@ -202,8 +202,8 @@
     {
      "id": "oak",
      "code": "UPL-BK-04",
-     "ru": "Дуб",
-     "en": "Oak",
+     "ru": "Шпон дуба",
+     "en": "Oak veneer",
      "hex": "#B08A5E",
      "img": null,
      "note": ""
@@ -211,8 +211,8 @@
     {
      "id": "walnut",
      "code": "UPL-BK-05",
-     "ru": "Орех",
-     "en": "Walnut",
+     "ru": "Шпон ореха",
+     "en": "Walnut veneer",
      "hex": "#6B4A32",
      "img": null,
      "note": ""
@@ -220,8 +220,8 @@
     {
      "id": "lacquer",
      "code": "UPL-BK-06",
-     "ru": "Лакокрасочное покрытие",
-     "en": "Lacquer",
+     "ru": "Лак слоновая кость",
+     "en": "Ivory lacquer",
      "hex": "#E9E4DA",
      "img": null,
      "note": ""
@@ -345,7 +345,7 @@
     {
      "id": "vinyl",
      "code": "UPL-FL-04",
-     "ru": "ПВХ (винил)",
+     "ru": "Винил",
      "en": "Vinyl",
      "hex": "#3A3A3A",
      "img": null,
@@ -363,8 +363,8 @@
     {
      "id": "steel",
      "code": "UPL-FL-06",
-     "ru": "Сталь",
-     "en": "Steel",
+     "ru": "Рифлёная сталь",
+     "en": "Checkered steel",
      "hex": "#9AA0A4",
      "img": null,
      "note": ""
@@ -380,8 +380,8 @@
     {
      "id": "flat",
      "code": "UPL-CL-01",
-     "ru": "Сплошной потолок",
-     "en": "Solid ceiling",
+     "ru": "Ровный",
+     "en": "Flat",
      "hex": "#D9D9D9",
      "img": "parts/ceil-1.jpg",
      "note": ""
@@ -389,8 +389,8 @@
     {
      "id": "coffer",
      "code": "UPL-CL-02",
-     "ru": "Кессонный потолок",
-     "en": "Coffered ceiling",
+     "ru": "Кессон",
+     "en": "Coffered",
      "hex": "#C9C9C9",
      "img": "parts/ceil-2.jpg",
      "note": ""
@@ -398,8 +398,8 @@
     {
      "id": "led",
      "code": "UPL-CL-03",
-     "ru": "Светопропускающая панель LED",
-     "en": "LED luminous panel",
+     "ru": "Световая линия",
+     "en": "Light line",
      "hex": "#FFF3D6",
      "img": "parts/ceil-3.jpg",
      "note": ""
@@ -407,7 +407,7 @@
     {
      "id": "spot",
      "code": "UPL-CL-04",
-     "ru": "Точечные светильники",
+     "ru": "Точечный",
      "en": "Downlights",
      "hex": "#EFEFEF",
      "img": "parts/ceil-4.jpg",
@@ -468,7 +468,7 @@
     {
      "id": "brushed",
      "code": "UPL-DR-02",
-     "ru": "Сталь шлифованная",
+     "ru": "Шлифованная",
      "en": "Brushed steel",
      "hex": "#A8AFB4",
      "img": "parts/door-2.jpg",
@@ -521,10 +521,10 @@
     {
      "id": "steel",
      "code": "UPL-RL-02",
-     "ru": "Сталь шлифованная",
-     "en": "Brushed steel",
+     "ru": "Сталь",
+     "en": "Steel",
      "hex": "#A8AFB4",
-     "img": null,
+     "img": "parts/rail-1.jpg",
      "note": ""
     },
     {
@@ -533,7 +533,7 @@
      "ru": "Чёрный",
      "en": "Black",
      "hex": "#1C1C1E",
-     "img": null,
+     "img": "parts/rail-2.jpg",
      "note": ""
     },
     {
@@ -542,7 +542,7 @@
      "ru": "Дерево",
      "en": "Wood",
      "hex": "#B08A5E",
-     "img": null,
+     "img": "parts/rail-3.jpg",
      "note": ""
     }
    ]

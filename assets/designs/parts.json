@@ -35,7 +35,7 @@
      "ru": "Нержавеющая сталь",
      "en": "Stainless steel",
      "hex": "#B9C0C4",
-     "img": null,
+     "img": "parts/wall-steel.jpg",
      "note": ""
     },
     {
@@ -44,7 +44,7 @@
      "ru": "Шлифованная сталь",
      "en": "Brushed steel",
      "hex": "#A8AFB4",
-     "img": null,
+     "img": "parts/wall-brushed.jpg",
      "note": ""
     },
     {
@@ -53,7 +53,7 @@
      "ru": "Зеркало",
      "en": "Mirror",
      "hex": "#C9D3D6",
-     "img": null,
+     "img": "parts/wall-mirror.jpg",
      "note": ""
     },
     {
@@ -62,7 +62,7 @@
      "ru": "Шпон дуба",
      "en": "Oak veneer",
      "hex": "#B08A5E",
-     "img": null,
+     "img": "parts/wall-oak.jpg",
      "note": ""
     },
     {
@@ -71,7 +71,7 @@
      "ru": "Шпон ореха",
      "en": "Walnut veneer",
      "hex": "#6B4A32",
-     "img": null,
+     "img": "parts/wall-walnut.jpg",
      "note": ""
     },
     {
@@ -80,7 +80,7 @@
      "ru": "Лак слоновая кость",
      "en": "Ivory lacquer",
      "hex": "#E9E4DA",
-     "img": null,
+     "img": "parts/wall-lacquer.jpg",
      "note": ""
     },
     {
@@ -89,7 +89,7 @@
      "ru": "Графит",
      "en": "Graphite",
      "hex": "#43474B",
-     "img": null,
+     "img": "parts/wall-graphite.jpg",
      "note": ""
     },
     {
@@ -98,7 +98,7 @@
      "ru": "Чёрный матовый",
      "en": "Matte black",
      "hex": "#1C1C1E",
-     "img": null,
+     "img": "parts/wall-black.jpg",
      "note": ""
     },
     {
@@ -107,7 +107,7 @@
      "ru": "Золото",
      "en": "Gold",
      "hex": "#C9A961",
-     "img": null,
+     "img": "parts/wall-gold.jpg",
      "note": ""
     },
     {
@@ -116,7 +116,7 @@
      "ru": "Розовое золото",
      "en": "Rose gold",
      "hex": "#C89A86",
-     "img": null,
+     "img": "parts/wall-rose.jpg",
      "note": ""
     },
     {
@@ -125,7 +125,7 @@
      "ru": "Титановое золото",
      "en": "Titanium gold",
      "hex": "#B79256",
-     "img": null,
+     "img": "parts/wall-titan-gold.jpg",
      "note": ""
     },
     {
@@ -134,7 +134,7 @@
      "ru": "Шампань",
      "en": "Champagne",
      "hex": "#C9B48C",
-     "img": null,
+     "img": "parts/wall-champagne.jpg",
      "note": ""
     },
     {
@@ -143,7 +143,7 @@
      "ru": "Бронза",
      "en": "Bronze",
      "hex": "#8A6A45",
-     "img": null,
+     "img": "parts/wall-bronze.jpg",
      "note": ""
     },
     {
@@ -152,7 +152,7 @@
      "ru": "Античная медь",
      "en": "Antique copper",
      "hex": "#8E6046",
-     "img": null,
+     "img": "parts/wall-copper.jpg",
      "note": ""
     },
     {
@@ -161,7 +161,7 @@
      "ru": "Титан",
      "en": "Titanium",
      "hex": "#7C8288",
-     "img": null,
+     "img": "parts/wall-titanium.jpg",
      "note": ""
     }
    ]
@@ -178,7 +178,7 @@
      "ru": "Нержавеющая сталь",
      "en": "Stainless steel",
      "hex": "#B9C0C4",
-     "img": null,
+     "img": "parts/wall-steel.jpg",
      "note": ""
     },
     {
@@ -187,7 +187,7 @@
      "ru": "Шлифованная сталь",
      "en": "Brushed steel",
      "hex": "#A8AFB4",
-     "img": null,
+     "img": "parts/wall-brushed.jpg",
      "note": ""
     },
     {
@@ -196,7 +196,7 @@
      "ru": "Зеркало",
      "en": "Mirror",
      "hex": "#C9D3D6",
-     "img": null,
+     "img": "parts/wall-mirror.jpg",
      "note": ""
     },
     {
@@ -205,7 +205,7 @@
      "ru": "Шпон дуба",
      "en": "Oak veneer",
      "hex": "#B08A5E",
-     "img": null,
+     "img": "parts/wall-oak.jpg",
      "note": ""
     },
     {
@@ -214,7 +214,7 @@
      "ru": "Шпон ореха",
      "en": "Walnut veneer",
      "hex": "#6B4A32",
-     "img": null,
+     "img": "parts/wall-walnut.jpg",
      "note": ""
     },
     {
@@ -223,7 +223,7 @@
      "ru": "Лак слоновая кость",
      "en": "Ivory lacquer",
      "hex": "#E9E4DA",
-     "img": null,
+     "img": "parts/wall-lacquer.jpg",
      "note": ""
     },
     {
@@ -232,7 +232,7 @@
      "ru": "Графит",
      "en": "Graphite",
      "hex": "#43474B",
-     "img": null,
+     "img": "parts/wall-graphite.jpg",
      "note": ""
     },
     {
@@ -241,7 +241,7 @@
      "ru": "Чёрный матовый",
      "en": "Matte black",
      "hex": "#1C1C1E",
-     "img": null,
+     "img": "parts/wall-black.jpg",
      "note": ""
     },
     {
@@ -250,7 +250,7 @@
      "ru": "Золото",
      "en": "Gold",
      "hex": "#C9A961",
-     "img": null,
+     "img": "parts/wall-gold.jpg",
      "note": ""
     },
     {
@@ -259,7 +259,7 @@
      "ru": "Розовое золото",
      "en": "Rose gold",
      "hex": "#C89A86",
-     "img": null,
+     "img": "parts/wall-rose.jpg",
      "note": ""
     },
     {
@@ -268,7 +268,7 @@
      "ru": "Титановое золото",
      "en": "Titanium gold",
      "hex": "#B79256",
-     "img": null,
+     "img": "parts/wall-titan-gold.jpg",
      "note": ""
     },
     {
@@ -277,7 +277,7 @@
      "ru": "Шампань",
      "en": "Champagne",
      "hex": "#C9B48C",
-     "img": null,
+     "img": "parts/wall-champagne.jpg",
      "note": ""
     },
     {
@@ -286,7 +286,7 @@
      "ru": "Бронза",
      "en": "Bronze",
      "hex": "#8A6A45",
-     "img": null,
+     "img": "parts/wall-bronze.jpg",
      "note": ""
     },
     {
@@ -295,7 +295,7 @@
      "ru": "Античная медь",
      "en": "Antique copper",
      "hex": "#8E6046",
-     "img": null,
+     "img": "parts/wall-copper.jpg",
      "note": ""
     },
     {
@@ -304,7 +304,7 @@
      "ru": "Титан",
      "en": "Titanium",
      "hex": "#7C8288",
-     "img": null,
+     "img": "parts/wall-titanium.jpg",
      "note": ""
     }
    ]
@@ -321,7 +321,7 @@
      "ru": "Гранит",
      "en": "Granite",
      "hex": "#6E6E6E",
-     "img": null,
+     "img": "parts/floor-granite.jpg",
      "note": ""
     },
     {
@@ -330,7 +330,7 @@
      "ru": "Мрамор",
      "en": "Marble",
      "hex": "#EDE9E3",
-     "img": null,
+     "img": "parts/floor-marble.jpg",
      "note": ""
     },
     {
@@ -339,7 +339,7 @@
      "ru": "Керамогранит",
      "en": "Porcelain stoneware",
      "hex": "#DCD6CC",
-     "img": null,
+     "img": "parts/floor-porcelain.jpg",
      "note": ""
     },
     {
@@ -348,7 +348,7 @@
      "ru": "Винил",
      "en": "Vinyl",
      "hex": "#3A3A3A",
-     "img": null,
+     "img": "parts/floor-vinyl.jpg",
      "note": ""
     },
     {
@@ -357,7 +357,7 @@
      "ru": "Дуб",
      "en": "Oak",
      "hex": "#B98A5A",
-     "img": null,
+     "img": "parts/floor-oak.jpg",
      "note": ""
     },
     {
@@ -366,7 +366,7 @@
      "ru": "Рифлёная сталь",
      "en": "Checkered steel",
      "hex": "#9AA0A4",
-     "img": null,
+     "img": "parts/floor-steel.jpg",
      "note": ""
     }
    ]

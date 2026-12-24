@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<title>Inclined platform — configurator mock · Uplift Systems</title>
+<title>Inclined platform — configurator draft · Uplift Systems</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 :root{
@@ -36,11 +36,14 @@ button{font-family:inherit;cursor:pointer}
 .main{display:grid;grid-template-columns:minmax(0,1fr) 460px;height:calc(100% - 70px - 62px)}
 .viewer{position:relative;background:radial-gradient(120% 120% at 50% 40%,#1a1a18 0%,#0a0a0a 70%);overflow:hidden}
 .viewer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .25s, transform .5s}
-.viewer img.zoom{transform:scale(1.04)}
 .vignette{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 68%,rgba(0,0,0,.55) 100%);pointer-events:none}
-.vlabel{position:absolute;left:18px;top:16px;display:flex;gap:10px;align-items:center}
+.vlabel{position:absolute;left:18px;top:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .vlabel .tag{background:rgba(11,11,11,.72);border:1px solid var(--line);border-radius:3px;padding:7px 10px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-soft);backdrop-filter:blur(6px)}
 .vlabel .tag b{color:var(--text);font-weight:600}
+.viewtoggle{position:absolute;right:18px;top:16px;display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:rgba(11,11,11,.72);backdrop-filter:blur(6px)}
+.viewtoggle button{background:transparent;border:0;color:var(--muted);font-size:10.5px;letter-spacing:.08em;padding:7px 12px}
+.viewtoggle button.on{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.viewtoggle.hide{display:none}
 .vchips{position:absolute;left:18px;bottom:18px;display:flex;gap:8px;flex-wrap:wrap}
 .vchip{background:rgba(11,11,11,.72);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:11px;color:var(--text-soft);backdrop-filter:blur(6px)}
 .vchip b{color:var(--text);font-weight:600}
@@ -48,17 +51,18 @@ button{font-family:inherit;cursor:pointer}
 
 /* ---------- panel ---------- */
 .panel{background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;padding:16px 22px 12px}
-.panel h1{font-size:20px;font-weight:600;margin:0 0 4px}
-.panel .sub{font-size:11.5px;color:var(--muted);margin-bottom:18px}
-.step{border-top:1px solid var(--line);padding:8px 0}
+.panel h1{font-size:18px;font-weight:600;margin:0 0 2px}
+.panel .sub{font-size:11px;color:var(--muted);margin-bottom:10px}
+.step{border-top:1px solid var(--line);padding:6px 0}
 .step .no{font-size:9px;color:var(--muted);letter-spacing:.2em;margin-bottom:3px}
 .step .ttl{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-soft);margin-bottom:7px}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.card{border:1px solid var(--line);border-radius:4px;background:var(--panel-2);padding:8px 10px;text-align:left;color:var(--text-soft)}
-.card b{display:block;font-size:12.5px;color:var(--text);margin-bottom:2px}
-.card small{font-size:10px;color:var(--muted)}
-.card.on{border-color:var(--accent);background:#1b1815;box-shadow:inset 0 0 0 1px var(--accent)}
-.card.on b{color:var(--accent)}
+.cards3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+.tcard{border:1px solid var(--line);border-radius:4px;background:var(--panel-2);padding:6px 8px 7px;text-align:left;color:var(--text-soft)}
+.tcard svg{display:block;width:100%;height:24px;margin-bottom:4px}
+.tcard b{display:block;font-size:11.5px;color:var(--text);margin-bottom:2px}
+.tcard small{font-size:9.5px;color:var(--muted);line-height:1.25;display:block}
+.tcard.on{border-color:var(--accent);background:#1b1815;box-shadow:inset 0 0 0 1px var(--accent)}
+.tcard.on b{color:var(--accent)}
 .row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
 .row .val{font-size:14px;font-weight:600}
 input[type=range]{width:100%;accent-color:var(--accent);height:2px}
@@ -72,17 +76,13 @@ input[type=range]{width:100%;accent-color:var(--accent);height:2px}
 .sw.on i{border-color:var(--accent)}
 .sw.on{color:var(--text)}
 .ogrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.opt{display:flex;align-items:center;gap:8px;padding:9px 10px;border:1px solid var(--line);border-radius:4px;background:var(--panel-2);color:var(--muted);text-align:left;font-size:11.5px}
+.opt{display:flex;align-items:center;gap:8px;padding:7px 9px;border:1px solid var(--line);border-radius:4px;background:var(--panel-2);color:var(--muted);text-align:left;font-size:11.5px}
 .opt i{width:8px;height:8px;border-radius:50%;background:#3a3a36;flex:none}
 .opt.on{border-color:var(--accent);color:var(--text)}
 .opt.on i{background:var(--accent)}
-.toggle{width:38px;height:20px;border-radius:999px;background:#272724;border:1px solid var(--line);position:relative;flex:none}
-.toggle i{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#6f6b63;transition:.15s}
-.toggle.on{background:#2a221a;border-color:var(--accent)}
-.toggle.on i{left:20px;background:var(--accent)}
-.price{position:sticky;bottom:-4px;margin-top:10px;border:1px solid var(--line);border-radius:6px;padding:12px 14px;background:linear-gradient(180deg,#141412 0%,#101010 100%);box-shadow:0 -14px 24px rgba(0,0,0,.55)}
+.price{position:sticky;bottom:-4px;margin-top:8px;border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:linear-gradient(180deg,#141412 0%,#101010 100%);box-shadow:0 -14px 24px rgba(0,0,0,.55)}
 .price .k{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-.price .v{font-size:24px;font-weight:700;margin:2px 0 0;letter-spacing:-.02em}
+.price .v{font-size:22px;font-weight:700;margin:0;letter-spacing:-.02em}
 .price .n{font-size:10px;color:var(--muted);line-height:1.4}
 .price .btn{width:100%;margin-top:8px;height:36px;border:0;border-radius:4px;background:var(--accent);color:var(--accent-ink);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:11.5px}
 .foot{height:62px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:10.5px;color:var(--muted);background:#0d0d0c}
@@ -127,7 +127,11 @@ input[type=range]{width:100%;accent-color:var(--accent);height:2px}
     <div class="vignette"></div>
     <div class="vlabel">
       <div class="tag"><b>INCLINED PLATFORM</b> · UPL-IP250</div>
-      <div class="tag" id="tagTrack">STRAIGHT TRACK</div>
+      <div class="tag" id="tagType">STRAIGHT RACK</div>
+    </div>
+    <div class="viewtoggle" id="viewtoggle">
+      <button id="v-parked" class="on" data-i18n="vpark">Парковка</button>
+      <button id="v-moving" data-i18n="vmove">В движении</button>
     </div>
     <div class="vchips">
       <div class="vchip"><b>250</b> kg</div>
@@ -144,10 +148,24 @@ input[type=range]{width:100%;accent-color:var(--accent);height:2px}
 
     <div class="step">
       <div class="no">01</div>
-      <div class="ttl" data-i18n="s1">Положение платформы</div>
-      <div class="cards">
-        <button class="card on" id="t-straight"><b data-i18n="straight">Парковка</b><small data-i18n="straights">аппарели опущены на пол</small></button>
-        <button class="card" id="t-2d"><b data-i18n="twod">В движении</b><small data-i18n="twods">платформа горизонтальна, бортики подняты</small></button>
+      <div class="ttl" data-i18n="s1">Тип трассы</div>
+
+      <div class="cards3">
+        <button class="tcard on" id="t-straight">
+          <svg viewBox="0 0 64 34" fill="none"><path d="M4 30 L60 4" stroke="#cfcbc2" stroke-width="1.4"/><path d="M10 30 L66 4" stroke="#cfcbc2" stroke-width="1.4"/><rect x="24" y="15" width="14" height="7" stroke="#cfcbc2" stroke-width="1.2"/></svg>
+          <b data-i18n="straight">Прямая</b>
+          <small data-i18n="straights">одна лестница, без поворотов</small>
+        </button>
+        <button class="tcard" id="t-2d">
+          <svg viewBox="0 0 64 34" fill="none"><path d="M4 30 L26 16 H60" stroke="#cfcbc2" stroke-width="1.4"/><path d="M4 34 L26 20 H60" stroke="#cfcbc2" stroke-width="1.4"/><rect x="34" y="10" width="14" height="6" stroke="#cfcbc2" stroke-width="1.2"/></svg>
+          <b data-i18n="twod">С поворотом</b>
+          <small data-i18n="twods">две лестницы и площадка, 90–180°</small>
+        </button>
+        <button class="tcard" id="t-3d">
+          <svg viewBox="0 0 64 34" fill="none"><path d="M4 32 Q18 30 30 22 T60 4" stroke="#cfcbc2" stroke-width="1.4"/><path d="M4 36 Q18 34 30 26 T60 8" stroke="#cfcbc2" stroke-width="1.4"/><rect x="26" y="10" width="14" height="6" stroke="#cfcbc2" stroke-width="1.2"/></svg>
+          <b data-i18n="threed">Изогнутая</b>
+          <small data-i18n="threeds">винтовая или дугой, переменный радиус</small>
+        </button>
       </div>
     </div>
 
@@ -182,7 +200,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:2px}
       <div class="no">05</div>
       <div class="ttl" data-i18n="s5">Опции</div>
       <div class="ogrid">
-        <button class="opt on" data-opt="ups" data-price="597"><i></i><span data-i18n="o1">UPS и защита от падения</span></button>
+        <button class="opt on" data-opt="ups"><i></i><span data-i18n="o1">UPS и защита от падения</span></button>
         <button class="opt on" data-opt="fold"><i></i><span data-i18n="o2">Складывание платформы</span></button>
         <button class="opt on" data-opt="call"><i></i><span data-i18n="o3">Беспроводной вызов</span></button>
         <button class="opt" data-opt="braille"><i></i><span data-i18n="o4">Кнопки Брайля</span></button>
@@ -190,8 +208,8 @@ input[type=range]{width:100%;accent-color:var(--accent);height:2px}
     </div>
 
     <div class="price">
-      <div class="k" data-i18n="pk">Ориентировочно · EXW</div>
-      <div class="v">$ <span id="price">8 577</span></div>
+      <div class="k"><span data-i18n="pk">Ориентировочно · EXW</span> · <span id="priceType">прямая</span></div>
+      <div class="v">$ <span id="price">7 970</span></div>
       <div class="n" data-i18n="pn">Предварительная оценка по КП завода UPSAFE от 23.12.2026. Доставка, таможня и монтаж считаются отдельно.</div>
       <button class="btn" data-i18n="cta2">Запросить точный расчёт</button>
     </div>
@@ -200,34 +218,52 @@ input[type=range]{width:100%;accent-color:var(--accent);height:2px}
 
 <div class="foot">
   <div><b data-i18n="f1">Макет конфигуратора</b> · <span data-i18n="f2">наклонный подъёмник для МГН</span></div>
-  <div data-i18n="f3">Uplift Systems · 23.12.2026 · внутреннее согласование</div>
+  <div data-i18n="f3">Uplift Systems · 24.12.2026 · внутреннее согласование</div>
 </div>
 
 <script>
-const S = {track:'straight', len:12400, w:900, d:1000, fin:'white', ups:true, fold:true, call:true, braille:false};
-const UX = {straight:{rate:320, photo:'straight.jpg', tag:'PARKED · RAMPS DOWN'},
-            '2d':{rate:320, photo:'two_d.jpg', tag:'TRAVELLING · RAMPS UP'}};
+const S = {type:'straight', pos:'parked', len:12400, w:900, d:1000, fin:'white', ups:true, fold:true, call:true, braille:false};
+const TYPES = {
+  straight:{rate:320,   photo:{parked:'straight.jpg', moving:'moving.jpg'}, tag:'STRAIGHT RACK'},
+  '2d':    {rate:343.2, photo:{parked:'two_d.jpg',  moving:'two_d.jpg'},  tag:'2D RACK · TURN'},
+  '3d':    {rate:null,  photo:{parked:'curve.jpg',  moving:'curve.jpg'},  tag:'3D CURVED'}
+};
 const PLATFORM = 3200, PACK = 200;
+const TYPE_NAME = {straight:{ru:'прямая',en:'straight'},'2d':{ru:'с поворотом',en:'with a turn'},'3d':{ru:'изогнутая',en:'curved'}};
+let LANG='ru';
 
 function fmt(n){return n.toLocaleString('ru-RU').replace(/,/g,' ')}
 function render(){
-  document.getElementById('photo').src = UX[S.track].photo;
-  document.getElementById('tagTrack').textContent = UX[S.track].tag;
+  const t=TYPES[S.type];
+  document.getElementById('photo').src = t.photo[S.pos];
+  document.getElementById('tagType').textContent = t.tag;
   document.getElementById('lenVal').textContent = fmt(S.len);
   document.getElementById('chipLen').textContent = fmt(S.len);
-  let p = PLATFORM + PACK + UX[S.track].rate * S.len/1000;
-  if (S.ups) p += 597;
-  if (S.braille) p += 90;
-  if (S.w===1100) p += 120;
-  document.getElementById('price').textContent = fmt(Math.round(p/10)*10);
-  // тон отделки — визуально по фото
-  const img = document.getElementById('photo');
+  document.getElementById('viewtoggle').classList.toggle('hide', S.type!=='straight');
+  document.getElementById('priceType').textContent = TYPE_NAME[S.type][LANG];
+  if (t.rate===null){ document.getElementById('price').textContent = LANG==='ru' ? 'по запросу' : 'on request'; }
+  else {
+    let p = PLATFORM + PACK + t.rate * S.len/1000;
+    if (S.ups) p += 597;
+    if (S.braille) p += 90;
+    if (S.w===1100) p += 120;
+    document.getElementById('price').textContent = fmt(Math.round(p/10)*10);
+  }
+  const img=document.getElementById('photo');
   img.style.filter = S.fin==='graphite' ? 'grayscale(.35) brightness(.78) contrast(1.05)'
                     : S.fin==='steel' ? 'grayscale(.15) contrast(1.08) brightness(1.02)' : 'none';
 }
-document.getElementById('t-straight').onclick = e => {S.track='straight'; e.currentTarget.classList.add('on'); document.getElementById('t-2d').classList.remove('on'); render();};
-document.getElementById('t-2d').onclick = e => {S.track='2d'; e.currentTarget.classList.add('on'); document.getElementById('t-straight').classList.remove('on'); render();};
-document.getElementById('len').oninput = e => {S.len=+e.target.value; render();};
+function setType(t){
+  S.type=t;
+  ['straight','2d','3d'].forEach(k=>document.getElementById('t-'+k).classList.toggle('on', k===t));
+  render();
+}
+document.getElementById('t-straight').onclick=()=>setType('straight');
+document.getElementById('t-2d').onclick=()=>setType('2d');
+document.getElementById('t-3d').onclick=()=>setType('3d');
+document.getElementById('v-parked').onclick=()=>{S.pos='parked';document.getElementById('v-parked').classList.add('on');document.getElementById('v-moving').classList.remove('on');render();};
+document.getElementById('v-moving').onclick=()=>{S.pos='moving';document.getElementById('v-moving').classList.add('on');document.getElementById('v-parked').classList.remove('on');render();};
+document.getElementById('len').oninput=e=>{S.len=+e.target.value;render();};
 document.querySelectorAll('.chip[data-w]').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.chip[data-w]').forEach(x=>x.classList.remove('on')); b.classList.add('on');
   S.w=+b.dataset.w; S.d=+b.dataset.d; render();});
@@ -238,12 +274,14 @@ document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
   b.classList.toggle('on'); S[b.dataset.opt]=b.classList.contains('on'); render();});
 
 const I18N = {
- ru:{cta:'Получить расчёт',cat1:'Дом и коттедж',cat1s:'2–6 остановок',cat2:'Пассажирские лифты',cat2s:'630–1000 кг',cat3:'Наклонные подъёмники',cat3s:'платформы для МГН',stops:'остановки',credit:'Рендер: Uplift Systems',title:'Наклонный подъёмник',sub:'Конфигуратор · макет интерфейса',s1:'Положение платформы',straight:'Парковка',straights:'аппарели опущены на пол',twod:'В движении',twods:'платформа горизонтальна, бортики подняты',s2:'Длина рельса',lenL:'По лестнице',s3:'Платформа',s4:'Отделка',white:'Белый',graphite:'Графит',steel:'Нержавеющая сталь',s5:'Опции',o1:'UPS и защита от падения',o1s:'аварийный спуск при отключении сети',o2:'Складывание платформы',o2s:'место на лестнице остаётся свободным',o3:'Беспроводной вызов',o3s:'кнопка на этаже и пульт',o4:'Кнопки с шрифтом Брайля',o4s:'тактильная панель управления',pk:'Ориентировочно · EXW',pn:'Предварительная оценка по КП завода UPSAFE от 23.12.2026. Доставка, таможня и монтаж считаются отдельно.',cta2:'Запросить точный расчёт',f1:'Макет конфигуратора',f2:'наклонный подъёмник для МГН',f3:'Uplift Systems · 23.12.2026 · внутреннее согласование'},
- en:{cta:'Get a price estimate',cat1:'Home & cottage',cat1s:'2–6 stops',cat2:'Passenger lifts',cat2s:'630–1000 kg',cat3:'Inclined lifts',cat3s:'platforms for disabled',stops:'stops',credit:'Render: Uplift Systems',title:'Inclined platform lift',sub:'Configurator · interface mock-up',s1:'Platform position',straight:'Parked',straights:'ramps lowered to the floor',twod:'Travelling',twods:'platform level, side guards raised',s2:'Track length',lenL:'Along the stairs',s3:'Platform',s4:'Finish',white:'White',graphite:'Graphite',steel:'Stainless steel',s5:'Options',o1:'UPS & fall protection',o1s:'emergency lowering on power failure',o2:'Folding platform',o2s:'stairs stay clear when folded',o3:'Wireless call',o3s:'landing button and remote',o4:'Braille buttons',o4s:'tactile control panel',pk:'Indicative · EXW',pn:'Preliminary estimate based on the UPSAFE quotation of 23 Dec 2026. Delivery, customs and installation are quoted separately.',cta2:'Request an exact quote',f1:'Configurator mock-up',f2:'inclined platform lift',f3:'Uplift Systems · 23 Dec 2026 · internal review'}
+ ru:{cta:'Получить расчёт',cat1:'Дом и коттедж',cat1s:'2–6 остановок',cat2:'Пассажирские лифты',cat2s:'630–1000 кг',cat3:'Наклонные подъёмники',cat3s:'платформы для МГН',stops:'остановки',credit:'Рендер: Uplift Systems',title:'Наклонный подъёмник',sub:'Конфигуратор · макет интерфейса',s1:'Тип трассы',straight:'Прямая',straights:'одна лестница, без поворотов',twod:'С поворотом',twods:'две лестницы и площадка, 90–180°',threed:'Изогнутая',threeds:'винтовая или дугой, переменный радиус',s2:'Длина рельса',lenL:'По лестнице',s3:'Платформа',s4:'Отделка',white:'Белый',graphite:'Графит',steel:'Нержавеющая сталь',s5:'Опции',o1:'UPS и защита от падения',o2:'Складывание платформы',o3:'Беспроводной вызов',o4:'Кнопки Брайля',pk:'Ориентировочно · EXW',pn:'Предварительная оценка по КП завода UPSAFE от 23.12.2026. Доставка, таможня и монтаж считаются отдельно.',cta2:'Запросить точный расчёт',f1:'Макет конфигуратора',f2:'наклонный подъёмник для МГН',f3:'Uplift Systems · 24.12.2026 · внутреннее согласование',vpark:'Парковка',vmove:'В движении'},
+ en:{cta:'Get a price estimate',cat1:'Home & cottage',cat1s:'2–6 stops',cat2:'Passenger lifts',cat2s:'630–1000 kg',cat3:'Inclined lifts',cat3s:'platforms for disabled',stops:'stops',credit:'Render: Uplift Systems',title:'Inclined platform lift',sub:'Configurator · interface mock-up',s1:'Track type',straight:'Straight',straights:'one flight, no turns',twod:'With a turn',twods:'two flights and a landing, 90–180°',threed:'Curved',threeds:'spiral or arc, variable radius',s2:'Track length',lenL:'Along the stairs',s3:'Platform',s4:'Finish',white:'White',graphite:'Graphite',steel:'Stainless steel',s5:'Options',o1:'UPS & fall protection',o2:'Folding platform',o3:'Wireless call',o4:'Braille buttons',pk:'Indicative · EXW',pn:'Preliminary estimate based on the UPSAFE quotation of 23 Dec 2026. Delivery, customs and installation are quoted separately.',cta2:'Request an exact quote',f1:'Configurator mock-up',f2:'inclined platform lift',f3:'Uplift Systems · 24 Dec 2026 · internal review',vpark:'Parked',vmove:'Travelling'}
 };
 function setLang(l){
+  LANG=l;
   document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n; if(I18N[l][k]) el.textContent=I18N[l][k];});
   document.getElementById('btn-'+l).classList.add('on'); document.getElementById('btn-'+(l==='ru'?'en':'ru')).classList.remove('on');
+  render();
 }
 document.getElementById('btn-ru').onclick=()=>setLang('ru');
 document.getElementById('btn-en').onclick=()=>setLang('en');

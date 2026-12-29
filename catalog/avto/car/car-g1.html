@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Автомобильный подъёмник — цена завода, характеристики · Uplift Systems</title>
+<meta name="description" content="">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../../../catalog.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../../../index.html">UPLIFT <span>SYSTEMS</span></a>
+  <nav>
+    <a href="../../../catalog/index.html">Каталог</a>
+    <a href="../../../inclined/index.html">Наклонный подъёмник</a>
+    <a href="../../../index.html">Конфигуратор</a>
+  </nav>
+</header>
+<div class="crumbs"><a href="../../index.html">Каталог</a><i>/</i><a href="../../index.html">Автомобильные подъёмники</a><i>/</i><a href="../index.html">Автомобильные подъёмники</a><i>/</i><span>Автомобильный подъёмник</span></div>
+<main class="wrap">
+
+<div class="pdp">
+  <div>
+    <div class="badge">Автомобильные подъёмники · <b>завод</b></div>
+    <h1>Автомобильный подъёмник</h1>
+    
+    <div class="gallery">
+      <div class="main"><img id="bigimg" src="../../img/car-g1/01.jpg" alt="Автомобильный подъёмник"></div>
+      <div class="thumbs"><img src="../../img/car-g1/01.jpg" alt="" class="on" onclick="showImg(this)"><img src="../../img/car-g1/02.jpg" alt="" class="" onclick="showImg(this)"><img src="../../img/car-g1/03.jpg" alt="" class="" onclick="showImg(this)"><img src="../../img/car-g1/04.jpg" alt="" class="" onclick="showImg(this)"><img src="../../img/car-g1/05.jpg" alt="" class="" onclick="showImg(this)"><img src="../../img/car-g1/06.jpg" alt="" class="" onclick="showImg(this)"><img src="../../img/car-g1/07.jpg" alt="" class="" onclick="showImg(this)"><img src="../../img/car-g1/08.jpg" alt="" class="" onclick="showImg(this)"></div>
+    </div>
+    <div class="sel"><div class="sl">Исполнение</div><div class="opts"><button class="on" onclick="pick(0)">Вариант 1</button><button class="" onclick="pick(1)">Вариант 2</button><button class="" onclick="pick(2)">Вариант 3</button><button class="" onclick="pick(3)">Вариант 4</button></div></div>
+    <h2>Технические характеристики</h2>
+    <table class="spec" id="spec"><tr><td>Характеристики</td><td>запрашиваются у завода по опросному листу</td></tr><tr><td>Примечание</td><td>Для автосалонов, СТО, парковок</td></tr></table>
+    <div class="note-box"><b>О цене.</b> Указана заводская цена (EXW) в долларах США — цена производителя, пересчитанная по курсу ЦБ РУз на 28.12.2026 (1 USD = 12 186,46 сум, 1 CNY = 1 824,07 сум). Итоговая цена с доставкой, таможенным оформлением и сдачей клиенту рассчитывается индивидуально и указывается в коммерческом предложении.</div>
+  </div>
+  <aside class="buy">
+    <div class="lbl">Заводская цена · EXW</div>
+    <div class="big" id="price" style="font-size:26px">Цена по запросу</div>
+    <p id="model"></p>
+    <p>Цена завода в долларах США. Доставка, оформление и сдача клиенту — в индивидуальном КП.</p>
+    <a class="btn" href="mailto:info@upliftsystem.uz?subject=КП: Автомобильный подъёмник">Запросить КП</a>
+  </aside>
+</div>
+<script>
+var OPTS = [{"label": "Вариант 1", "model": "—", "price": null, "specs": [], "note": "Для автосалонов, СТО, парковок"}, {"label": "Вариант 2", "model": "—", "price": null, "specs": [], "note": "Для автосалонов, СТО, парковок"}, {"label": "Вариант 3", "model": "—", "price": null, "specs": [], "note": "Для автосалонов, СТО, парковок"}, {"label": "Вариант 4", "model": "—", "price": null, "specs": [], "note": "Для автосалонов, СТО, парковок"}];
+function render(i){
+  var o = OPTS[i];
+  document.getElementById('price').textContent = o.price ? o.price : 'Цена по запросу';
+  document.getElementById('price').style.fontSize = o.price ? '' : '26px';
+  document.getElementById('model').textContent = o.model && o.model !== '—' ? 'Модель: ' + o.model : '';
+  var rows = o.specs.length ? o.specs.map(function(r){return '<tr><td>'+r[0].replace(/</g,'&lt;')+'</td><td>'+String(r[1]).replace(/</g,'&lt;')+'</td></tr>';}).join('') : '<tr><td>Характеристики</td><td>запрашиваются у завода по опросному листу</td></tr>';
+  if(o.note) rows += '<tr><td>Примечание</td><td>'+o.note+'</td></tr>';
+  document.getElementById('spec').innerHTML = rows;
+}
+function pick(i){
+  document.querySelectorAll('.sel button').forEach(function(b,j){b.classList.toggle('on', j===i);});
+  render(i);
+}
+function showImg(el){
+  document.getElementById('bigimg').src = el.src;
+  document.querySelectorAll('.thumbs img').forEach(function(t){t.classList.remove('on');});
+  el.classList.add('on');
+}
+if(OPTS.length > 1) render(0);
+</script>
+
+</main>
+<footer>
+  <div>UPLIFT SYSTEMS · каталог оборудования · черновик, 30.12.2026</div>
+  <div>Цены заводские (EXW). Не является публичной офертой.</div>
+</footer>
+</body>
+</html>

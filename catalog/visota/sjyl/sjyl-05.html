@@ -24,21 +24,50 @@
   <div>
     <div class="badge">Работа на высоте · <b>SJYL</b></div>
     <h1>Алюминиевый подъёмник SJYL0.2-4, двухстоечная</h1>
+    
+    <div class="gallery">
+      <div class="main"><img id="bigimg" src="../../img/sjyl-05/01.jpg" alt="Алюминиевый подъёмник SJYL0.2-4, двухстоечная"></div>
+      <div class="thumbs"><img src="../../img/sjyl-05/01.jpg" alt="" class="on" onclick="showImg(this)"><img src="../../img/sjyl-05/02.jpg" alt="" class="" onclick="showImg(this)"><img src="../../img/sjyl-05/03.jpg" alt="" class="" onclick="showImg(this)"><img src="../../img/sjyl-05/04.jpg" alt="" class="" onclick="showImg(this)"><img src="../../img/sjyl-05/05.jpg" alt="" class="" onclick="showImg(this)"><img src="../../img/sjyl-05/06.jpg" alt="" class="" onclick="showImg(this)"><img src="../../img/sjyl-05/07.jpg" alt="" class="" onclick="showImg(this)"><img src="../../img/sjyl-05/08.jpg" alt="" class="" onclick="showImg(this)"></div>
+    </div>
+    
     <h2>Технические характеристики</h2>
-    <table class="spec"><tr><td>Исполнение</td><td>Двухстоечная / 双桅</td></tr><tr><td>Макс. высота платформы, м</td><td>4</td></tr><tr><td>Нагрузка, кг</td><td>200</td></tr><tr><td>Напряжение, В</td><td>220/380</td></tr><tr><td>Мощность, кВт</td><td>0.75</td></tr><tr><td>Габариты, мм</td><td>1200*900*1970</td></tr><tr><td>Масса, кг</td><td>340</td></tr><tr><td>Примечание</td><td>Высота — максимальная высота платформы</td></tr></table>
+    <table class="spec" id="spec"><tr><td>Исполнение</td><td>Двухстоечная / 双桅</td></tr><tr><td>Макс. высота платформы, м</td><td>4</td></tr><tr><td>Нагрузка, кг</td><td>200</td></tr><tr><td>Напряжение, В</td><td>220/380</td></tr><tr><td>Мощность, кВт</td><td>0.75</td></tr><tr><td>Габариты, мм</td><td>1200*900*1970</td></tr><tr><td>Масса, кг</td><td>340</td></tr><tr><td>Примечание</td><td>Высота — максимальная высота платформы</td></tr></table>
     <div class="note-box"><b>О цене.</b> Указана заводская цена (EXW) в долларах США — цена производителя, пересчитанная по курсу ЦБ РУз на 28.12.2026 (1 USD = 12 186,46 сум, 1 CNY = 1 824,07 сум). Итоговая цена с доставкой, таможенным оформлением и сдачей клиенту рассчитывается индивидуально и указывается в коммерческом предложении.</div>
   </div>
   <aside class="buy">
     <div class="lbl">Заводская цена · EXW</div>
-    <div class="big">$3 721</div>
+    <div class="big" id="price" style="">$3 721</div>
+    <p id="model"></p>
     <p>Цена завода в долларах США. Доставка, оформление и сдача клиенту — в индивидуальном КП.</p>
     <a class="btn" href="mailto:info@upliftsystem.uz?subject=КП: Алюминиевый подъёмник SJYL0.2-4, двухстоечная">Запросить КП</a>
   </aside>
 </div>
+<script>
+var OPTS = [{"label": "200 кг", "model": "SJYL0.2-4 (двухстоечная)", "price": "$3 721", "specs": [["Исполнение", "Двухстоечная / 双桅"], ["Макс. высота платформы, м", "4"], ["Нагрузка, кг", "200"], ["Напряжение, В", "220/380"], ["Мощность, кВт", "0.75"], ["Габариты, мм", "1200*900*1970"], ["Масса, кг", "340"]], "note": "Высота — максимальная высота платформы"}];
+function render(i){
+  var o = OPTS[i];
+  document.getElementById('price').textContent = o.price ? o.price : 'Цена по запросу';
+  document.getElementById('price').style.fontSize = o.price ? '' : '26px';
+  document.getElementById('model').textContent = o.model && o.model !== '—' ? 'Модель: ' + o.model : '';
+  var rows = o.specs.length ? o.specs.map(function(r){return '<tr><td>'+r[0].replace(/</g,'&lt;')+'</td><td>'+String(r[1]).replace(/</g,'&lt;')+'</td></tr>';}).join('') : '<tr><td>Характеристики</td><td>запрашиваются у завода по опросному листу</td></tr>';
+  if(o.note) rows += '<tr><td>Примечание</td><td>'+o.note+'</td></tr>';
+  document.getElementById('spec').innerHTML = rows;
+}
+function pick(i){
+  document.querySelectorAll('.sel button').forEach(function(b,j){b.classList.toggle('on', j===i);});
+  render(i);
+}
+function showImg(el){
+  document.getElementById('bigimg').src = el.src;
+  document.querySelectorAll('.thumbs img').forEach(function(t){t.classList.remove('on');});
+  el.classList.add('on');
+}
+if(OPTS.length > 1) render(0);
+</script>
 
 </main>
 <footer>
-  <div>UPLIFT SYSTEMS · каталог оборудования · черновик, 29.12.2026</div>
+  <div>UPLIFT SYSTEMS · каталог оборудования · черновик, 30.12.2026</div>
   <div>Цены заводские (EXW). Не является публичной офертой.</div>
 </footer>
 </body>

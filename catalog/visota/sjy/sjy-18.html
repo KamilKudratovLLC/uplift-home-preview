@@ -24,21 +24,50 @@
   <div>
     <div class="badge">Работа на высоте · <b>SJY</b></div>
     <h1>Передвижной ножничный подъёмник SJY1.0-15</h1>
+    
+    <div class="gallery">
+      <div class="main"><img id="bigimg" src="../../img/sjy-18/01.jpg" alt="Передвижной ножничный подъёмник SJY1.0-15"></div>
+      <div class="thumbs"><img src="../../img/sjy-18/01.jpg" alt="" class="on" onclick="showImg(this)"><img src="../../img/sjy-18/02.jpg" alt="" class="" onclick="showImg(this)"><img src="../../img/sjy-18/03.jpg" alt="" class="" onclick="showImg(this)"><img src="../../img/sjy-18/04.jpg" alt="" class="" onclick="showImg(this)"><img src="../../img/sjy-18/05.jpg" alt="" class="" onclick="showImg(this)"><img src="../../img/sjy-18/06.jpg" alt="" class="" onclick="showImg(this)"><img src="../../img/sjy-18/07.jpg" alt="" class="" onclick="showImg(this)"><img src="../../img/sjy-18/08.jpg" alt="" class="" onclick="showImg(this)"></div>
+    </div>
+    
     <h2>Технические характеристики</h2>
-    <table class="spec"><tr><td>Нагрузка, кг</td><td>1000</td></tr><tr><td>Высота подъёма, м</td><td>15</td></tr><tr><td>Размер платформы, мм</td><td>3070×1600</td></tr><tr><td>Габариты (Д×Ш×В), мм</td><td>3350×1910×2210</td></tr><tr><td>Ограждение, мм</td><td>1100</td></tr><tr><td>Привод</td><td>3KW/380V</td></tr><tr><td>Масса, кг</td><td>5000</td></tr><tr><td>Примечание</td><td>Ограждение 1100 мм</td></tr></table>
+    <table class="spec" id="spec"><tr><td>Нагрузка, кг</td><td>1000</td></tr><tr><td>Высота подъёма, м</td><td>15</td></tr><tr><td>Размер платформы, мм</td><td>3070×1600</td></tr><tr><td>Габариты (Д×Ш×В), мм</td><td>3350×1910×2210</td></tr><tr><td>Ограждение, мм</td><td>1100</td></tr><tr><td>Привод</td><td>3KW/380V</td></tr><tr><td>Масса, кг</td><td>5000</td></tr><tr><td>Примечание</td><td>Ограждение 1100 мм</td></tr></table>
     <div class="note-box"><b>О цене.</b> Указана заводская цена (EXW) в долларах США — цена производителя, пересчитанная по курсу ЦБ РУз на 28.12.2026 (1 USD = 12 186,46 сум, 1 CNY = 1 824,07 сум). Итоговая цена с доставкой, таможенным оформлением и сдачей клиенту рассчитывается индивидуально и указывается в коммерческом предложении.</div>
   </div>
   <aside class="buy">
     <div class="lbl">Заводская цена · EXW</div>
-    <div class="big" style="font-size:26px">Цена по запросу</div>
+    <div class="big" id="price" style="font-size:26px">Цена по запросу</div>
+    <p id="model"></p>
     <p>Цена завода в долларах США. Доставка, оформление и сдача клиенту — в индивидуальном КП.</p>
     <a class="btn" href="mailto:info@upliftsystem.uz?subject=КП: Передвижной ножничный подъёмник SJY1.0-15">Запросить КП</a>
   </aside>
 </div>
+<script>
+var OPTS = [{"label": "15 м", "model": "SJY1.0-15", "price": null, "specs": [["Нагрузка, кг", "1000"], ["Высота подъёма, м", "15"], ["Размер платформы, мм", "3070×1600"], ["Габариты (Д×Ш×В), мм", "3350×1910×2210"], ["Ограждение, мм", "1100"], ["Привод", "3KW/380V"], ["Масса, кг", "5000"]], "note": "Ограждение 1100 мм"}];
+function render(i){
+  var o = OPTS[i];
+  document.getElementById('price').textContent = o.price ? o.price : 'Цена по запросу';
+  document.getElementById('price').style.fontSize = o.price ? '' : '26px';
+  document.getElementById('model').textContent = o.model && o.model !== '—' ? 'Модель: ' + o.model : '';
+  var rows = o.specs.length ? o.specs.map(function(r){return '<tr><td>'+r[0].replace(/</g,'&lt;')+'</td><td>'+String(r[1]).replace(/</g,'&lt;')+'</td></tr>';}).join('') : '<tr><td>Характеристики</td><td>запрашиваются у завода по опросному листу</td></tr>';
+  if(o.note) rows += '<tr><td>Примечание</td><td>'+o.note+'</td></tr>';
+  document.getElementById('spec').innerHTML = rows;
+}
+function pick(i){
+  document.querySelectorAll('.sel button').forEach(function(b,j){b.classList.toggle('on', j===i);});
+  render(i);
+}
+function showImg(el){
+  document.getElementById('bigimg').src = el.src;
+  document.querySelectorAll('.thumbs img').forEach(function(t){t.classList.remove('on');});
+  el.classList.add('on');
+}
+if(OPTS.length > 1) render(0);
+</script>
 
 </main>
 <footer>
-  <div>UPLIFT SYSTEMS · каталог оборудования · черновик, 29.12.2026</div>
+  <div>UPLIFT SYSTEMS · каталог оборудования · черновик, 30.12.2026</div>
   <div>Цены заводские (EXW). Не является публичной офертой.</div>
 </footer>
 </body>

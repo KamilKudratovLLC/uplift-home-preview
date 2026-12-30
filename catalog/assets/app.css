@@ -83,6 +83,10 @@ section.block{padding:56px 0}
 .cat-card h3{font-size:20px}
 .cat-card p{font-size:13.5px;color:var(--muted)}
 .cat-card .foot{margin-top:auto;padding-top:12px;font-size:13px;color:var(--navy);font-weight:600}
+.subs{display:flex;flex-direction:column;margin-top:2px}
+.sub{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line2);font-size:13.5px;color:var(--ink2)}
+.sub:hover{color:var(--navy)}
+.sub span{color:var(--muted);font-size:12px;white-space:nowrap}
 
 /* product cards */
 .grid-products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}

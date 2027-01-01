@@ -4,4 +4,3 @@ Allow: /
 # Черновик конфигуратора Uplift. Страницы закрыты от индексации
 # мета-тегом noindex; robots.txt не блокирует обход, чтобы
 # инструменты аудита могли открывать любые маршруты.
-Sitemap: https://kamilkudratovllc.github.io/uplift-home-preview/catalog/sitemap.xml

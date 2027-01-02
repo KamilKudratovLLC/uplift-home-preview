@@ -60,8 +60,8 @@ const ANG = Math.PI / 6; // 30°
 const GOING = 0.28;
 const RISER = GOING * Math.tan(ANG);
 const STAIR_W = 1.6;
-const RAIL_H = 1.05;      // высота направляющей над линией носов ступеней
-const PLAT_Z = 1.16;      // платформа смещена к правому краю лестницы
+const RAIL_H = 1.36;       // высота направляющей над линией носов ступеней (платформа идёт над ступенями)
+const PLAT_Z = 0.3;       // платформа идёт по ступеням, ближе к правому краю
 
 const world = new THREE.Group();
 scene.add(world);
@@ -157,9 +157,10 @@ function buildPlatform() {
   g.add(beam(new THREE.Vector3(0.44, 0.05, 0.44), new THREE.Vector3(0.44, hr, 0.44), 0.018, M.steel, 8));
 
   /* откидной пандус спереди */
-  const ramp = box(0.3, 0.03, 0.84, M.deck, 0.55, -0.02, 0);
-  ramp.rotation.z = -0.35;
+  const ramp = box(0.62, 0.03, 0.84, M.deck, 0.72, -0.16, 0);
+  ramp.rotation.z = -0.62;
   g.add(ramp);
+  g.userData.ramp = ramp;
 
   /* привод на направляющей */
   g.add(box(0.16, 0.2, 0.26, M.bodyDark, -0.47, 1.02, 0));
@@ -249,13 +250,16 @@ function build() {
     const p = railA.clone().lerp(railB, i / ties);
     world.add(box(0.05, 0.05, 0.13, M.rail, p.x, p.y, PLAT_Z));
   }
+  const postZ = PLAT_Z - 0.62;
   const posts = Math.max(1, Math.round(L / 1.15));
   for (let i = 0; i <= posts; i += 1) {
     const s = (i / posts) * stringerLen;
     const railPoint = railA.clone().addScaledVector(U, s);
     const nose = new THREE.Vector3(0, 0, 0).addScaledVector(U, s);
     nose.y -= 0.03;
-    world.add(beam(railPoint.clone().setZ(PLAT_Z), nose.clone().setZ(0.78), 0.024, M.rail, 10));
+    // стойка на ступени и кронштейн к направляющей
+    world.add(beam(railPoint.clone().setZ(postZ), nose.clone().setZ(postZ), 0.024, M.rail, 10));
+    world.add(beam(railPoint.clone().setZ(postZ), railPoint.clone().setZ(PLAT_Z - 0.05), 0.022, M.rail, 8));
   }
 
   /* платформа */
@@ -454,6 +458,7 @@ document.querySelectorAll('.vbtn[data-view]').forEach((b) => {
 let t = 0.4;
 let dir = 1;
 let dwell = 0.6;
+let rampFold = 0;
 const VIS_SPEED = 0.5;
 
 function animatePlatform(dt) {
@@ -469,6 +474,14 @@ function animatePlatform(dt) {
   platform.position.copy(railA).lerp(railB, t);
   platform.position.y -= 1.0;
   platform.position.z = PLAT_Z;
+
+  // пандус поднимается, пока платформа в движении
+  const ramp = platform.userData.ramp;
+  if (ramp) {
+    const wantFold = t > 0.03 && t < 0.97 ? 1 : 0;
+    rampFold += (wantFold - rampFold) * Math.min(1, dt * 4);
+    ramp.rotation.z = -0.62 - rampFold * 0.9;
+  }
 }
 
 /* ---------------- подписи ---------------- */

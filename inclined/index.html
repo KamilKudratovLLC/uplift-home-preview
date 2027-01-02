@@ -6,9 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 :root{
-  --bg:#0b0b0b; --panel:#101010; --panel-2:#161615; --line:#2b2b28; --line-soft:#1e1e1c;
+  --bg:#0b0b0b; --panel:#101010; --panel-2:#161615; --line:#2b2b28;
   --text:#f2efe9; --text-soft:#cfcbc2; --muted:#8b877f; --accent:#a59483; --accent-ink:#17140f;
-  --blue:#5b9bd5;
   --font:"Inter","Helvetica Neue",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
 }
 *{box-sizing:border-box}
@@ -34,33 +33,34 @@ button{font-family:inherit;cursor:pointer}
 
 /* ---------- layout ---------- */
 .main{display:grid;grid-template-columns:minmax(0,1fr) 452px;height:calc(100% - 70px - 62px)}
-.viewer{position:relative;background:radial-gradient(120% 120% at 55% 35%,#181817 0%,#0a0a0a 72%);overflow:hidden}
+.viewer{position:relative;background:radial-gradient(120% 120% at 50% 25%,#fcfcfa 0%,#eceae5 62%,#dedcd6 100%);overflow:hidden}
 .viewer canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
 .viewer canvas:active{cursor:grabbing}
 
 .vlabel{position:absolute;left:18px;top:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;pointer-events:none}
-.vlabel .tag{background:rgba(11,11,11,.72);border:1px solid var(--line);border-radius:3px;padding:7px 10px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-soft);backdrop-filter:blur(6px)}
-.vlabel .tag b{color:var(--text);font-weight:600}
+.vlabel .tag{background:rgba(11,11,11,.82);border-radius:3px;padding:7px 10px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#dcd8d0;backdrop-filter:blur(6px)}
+.vlabel .tag b{color:#fff;font-weight:600}
 
 .views{position:absolute;right:18px;top:16px;display:flex;gap:6px}
-.vbtn{background:rgba(11,11,11,.72);border:1px solid var(--line);color:var(--muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;border-radius:999px;backdrop-filter:blur(6px)}
-.vbtn:hover{color:var(--text)}
+.vbtn{background:rgba(11,11,11,.78);border:1px solid rgba(255,255,255,.08);color:#b9b5ad;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;border-radius:999px;backdrop-filter:blur(6px)}
+.vbtn:hover{color:#fff}
 .vbtn.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
 
-.lab{position:absolute;transform:translate(-50%,-50%);font-size:9.5px;letter-spacing:.12em;color:var(--text-soft);
-  background:rgba(11,11,11,.78);border:1px solid var(--line);padding:3px 7px;border-radius:3px;white-space:nowrap;pointer-events:none;
-  font-variant-numeric:tabular-nums;transition:opacity .2s}
-.lab b{color:var(--text);font-weight:600}
-.lab.acc{border-color:#4a4438;color:var(--accent)}
-.lab.acc b{color:var(--accent)}
+.lab{position:absolute;transform:translate(-50%,-50%);font-size:9.5px;letter-spacing:.12em;color:#e6e2da;
+  background:rgba(11,11,11,.82);padding:3px 7px;border-radius:3px;white-space:nowrap;pointer-events:none;font-variant-numeric:tabular-nums}
+.lab b{color:#fff;font-weight:600}
+.lab.acc{background:rgba(60,48,30,.9);color:#e0c79b}
+.lab.acc b{color:#f2d6a6}
 
 .vchips{position:absolute;left:18px;bottom:18px;display:flex;gap:8px;flex-wrap:wrap}
-.vchip{background:rgba(11,11,11,.72);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:11px;color:var(--text-soft);backdrop-filter:blur(6px)}
-.vchip b{color:var(--text);font-weight:600}
-.vnote{position:absolute;left:18px;top:56px;max-width:340px;font-size:10.5px;line-height:1.45;color:#b7a48c;background:rgba(23,20,15,.82);border:1px solid #3a3226;border-radius:4px;padding:8px 10px;display:none}
+.vchip{background:rgba(11,11,11,.8);border-radius:999px;padding:7px 12px;font-size:11px;color:#cfcbc2;backdrop-filter:blur(6px)}
+.vchip b{color:#fff;font-weight:600}
+
+.vnote{position:absolute;left:18px;top:58px;max-width:340px;font-size:10.5px;line-height:1.45;color:#e6d2b0;background:rgba(38,31,20,.92);border:1px solid #4a3d26;border-radius:4px;padding:8px 10px;display:none}
 .vnote.on{display:block}
-.vhint{position:absolute;right:18px;top:58px;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#5f5c56;pointer-events:none}
-.vcredit{position:absolute;right:16px;bottom:16px;font-size:10px;color:rgba(242,239,233,.45);letter-spacing:.04em}
+
+.vhint{position:absolute;right:18px;top:58px;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#8e8a80;pointer-events:none}
+.vcredit{position:absolute;right:16px;bottom:16px;font-size:10px;color:rgba(30,28,24,.55);letter-spacing:.04em}
 
 /* ---------- panel ---------- */
 .panel{background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;padding:16px 22px 12px}
@@ -84,7 +84,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:2px}
 .chip{border:1px solid var(--line);background:var(--panel-2);color:var(--text-soft);border-radius:999px;padding:8px 14px;font-size:11.5px}
 .chip.on{border-color:var(--accent);color:var(--accent);background:#1b1815}
 .swatches{display:flex;gap:14px}
-.sw{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:var(--muted);font-size:10px;letter-spacing:.04em}
+.sw{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:var(--muted);font-size:10px;letter-spacing:.04em;text-align:center}
 .sw i{width:28px;height:28px;border-radius:50%;display:block;border:2px solid transparent;box-shadow:0 0 0 1px #2f2f2b}
 .sw.on i{border-color:var(--accent)}
 .sw.on{color:var(--text)}
@@ -101,10 +101,21 @@ input[type=range]{width:100%;accent-color:var(--accent);height:2px}
 .foot{height:62px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:10.5px;color:var(--muted);background:#0d0d0c}
 .foot b{color:var(--text-soft);font-weight:500}
 
+/* ---------- gallery ---------- */
+.gallery{position:absolute;inset:0;background:rgba(8,8,8,.94);display:none;flex-direction:column;padding:16px 18px;z-index:5}
+.gallery.on{display:flex}
+.gallery .gh{display:flex;align-items:center;justify-content:space-between;color:#cfcbc2;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px}
+.gallery .gh button{background:none;border:1px solid var(--line);color:#cfcbc2;border-radius:999px;padding:5px 12px;font-size:10px;letter-spacing:.1em}
+.gallery .grid{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px;min-height:0}
+.gallery figure{margin:0;position:relative;border:1px solid #262623;border-radius:4px;overflow:hidden;background:#fff}
+.gallery img{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 12px 8px;font-size:10.5px;letter-spacing:.06em;color:#f2efe9;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.72) 100%)}
+.gallery figcaption b{display:block;font-size:12px;letter-spacing:.1em;margin-bottom:2px}
+
 @media (max-width: 980px){
   html,body{height:auto;overflow:auto}
   .main{display:block;height:auto}
-  .viewer{height:52vh}
+  .viewer{height:56vh}
   .panel{border-left:0;border-top:1px solid var(--line);overflow:visible}
   .cats{overflow-x:auto;white-space:nowrap}
   .cat{min-width:auto}
@@ -115,6 +126,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:2px}
   .cta{padding:0 14px;font-size:11px}
   .views{right:10px;top:10px}
   .vlabel{display:none}
+  .gallery .grid{grid-template-columns:1fr;grid-template-rows:none;overflow:auto}
 }
 </style>
 </head>
@@ -141,36 +153,63 @@ input[type=range]{width:100%;accent-color:var(--accent);height:2px}
     <canvas id="scene"></canvas>
 
     <div class="vlabel">
-      <div class="tag"><b>INCLINED PLATFORM</b> · UPL-IP250</div>
-      <div class="tag" id="tagType">STRAIGHT RACK</div>
+      <div class="tag"><b>INCLINED PLATFORM</b> · RAL 7016</div>
+      <div class="tag" id="tagType">ДС-02 · STRAIGHT</div>
     </div>
 
     <div class="views" id="views">
       <button class="vbtn on" data-view="axo" data-i18n="vaxo">Аксонометрия</button>
       <button class="vbtn" data-view="side" data-i18n="vside">Сбоку</button>
       <button class="vbtn" data-view="top" data-i18n="vtop">Сверху</button>
+      <button class="vbtn" id="btn-photo" data-i18n="vphoto">Фото</button>
     </div>
 
     <div class="lab" id="labLen"></div>
     <div class="lab acc" id="labH"></div>
     <div class="lab" id="labAng"></div>
 
+    <div class="vnote" id="vnote"></div>
+
     <div class="vchips">
-      <div class="vchip"><b>250</b> kg</div>
+      <div class="vchip"><b>350</b> kg</div>
       <div class="vchip"><b>0.15</b> m/s</div>
-      <div class="vchip"><b id="chipLen">12 400</b> mm</div>
+      <div class="vchip"><b id="chipLen">7 200</b> mm</div>
       <div class="vchip"><b id="chipRise">—</b> mm <span data-i18n="rise">подъём</span></div>
       <div class="vchip"><b id="chipTime">—</b> <span data-i18n="sec">с в пути</span></div>
     </div>
 
-    <div class="vnote" id="vnote"></div>
     <div class="vhint" data-i18n="hint">Потяните, чтобы вращать · колесо — масштаб</div>
     <div class="vcredit">Uplift Systems · 3D</div>
+
+    <div class="gallery" id="gallery">
+      <div class="gh">
+        <span>Фото изделия · ДС-02 / ДС-03 / ДС-04</span>
+        <button data-close="1">Закрыть ✕</button>
+      </div>
+      <div class="grid">
+        <figure>
+          <img src="./photos/ds02.png" alt="ДС-02 прямая трасса">
+          <figcaption><b>ДС-02</b>Прямая одномаршевая лестница · до 46° · длина не ограничена</figcaption>
+        </figure>
+        <figure>
+          <img src="./photos/ds03.png" alt="ДС-03 многомаршевая трасса">
+          <figcaption><b>ДС-03</b>Прямые многомаршевые лестницы с площадками · до 60°</figcaption>
+        </figure>
+        <figure>
+          <img src="./photos/ds04.png" alt="ДС-04 с поворотами">
+          <figcaption><b>ДС-04</b>Поворотные лестницы · до 8 поворотов на 90°</figcaption>
+        </figure>
+        <figure>
+          <img src="./photos/ds04-1.png" alt="ДС-04 криволинейная трасса">
+          <figcaption><b>ДС-04</b>Криволинейная трасса · до 3 этажей · до 30 м</figcaption>
+        </figure>
+      </div>
+    </div>
   </section>
 
   <aside class="panel">
     <h1 data-i18n="title">Наклонный подъёмник</h1>
-    <div class="sub" data-i18n="sub">Конфигуратор · живая 3D-аксонометрия</div>
+    <div class="sub" data-i18n="sub">Конфигуратор · 3D-модель по реальному изделию</div>
 
     <div class="step">
       <div class="no">01</div>
@@ -179,17 +218,17 @@ input[type=range]{width:100%;accent-color:var(--accent);height:2px}
         <button class="tcard on" id="t-straight">
           <svg viewBox="0 0 64 34" fill="none"><path d="M4 30 L60 4" stroke="#cfcbc2" stroke-width="1.4"/><path d="M10 30 L66 4" stroke="#cfcbc2" stroke-width="1.4"/><rect x="24" y="15" width="14" height="7" stroke="#cfcbc2" stroke-width="1.2"/></svg>
           <b data-i18n="straight">Прямая</b>
-          <small data-i18n="straights">одна лестница, без поворотов</small>
+          <small data-i18n="straights">ДС-02 · угол до 46°, длина не ограничена</small>
         </button>
         <button class="tcard" id="t-2d">
           <svg viewBox="0 0 64 34" fill="none"><path d="M4 30 L26 16 H60" stroke="#cfcbc2" stroke-width="1.4"/><path d="M4 34 L26 20 H60" stroke="#cfcbc2" stroke-width="1.4"/><rect x="34" y="10" width="14" height="6" stroke="#cfcbc2" stroke-width="1.2"/></svg>
-          <b data-i18n="twod">С поворотом</b>
-          <small data-i18n="twods">две лестницы и площадка, 90–180°</small>
+          <b data-i18n="twod">Многомаршевая</b>
+          <small data-i18n="twods">ДС-03 · марши с площадками, до 60°</small>
         </button>
         <button class="tcard" id="t-3d">
           <svg viewBox="0 0 64 34" fill="none"><path d="M4 32 Q18 30 30 22 T60 4" stroke="#cfcbc2" stroke-width="1.4"/><path d="M4 36 Q18 34 30 26 T60 8" stroke="#cfcbc2" stroke-width="1.4"/><rect x="26" y="10" width="14" height="6" stroke="#cfcbc2" stroke-width="1.2"/></svg>
-          <b data-i18n="threed">Изогнутая</b>
-          <small data-i18n="threeds">винтовая или дугой, переменный радиус</small>
+          <b data-i18n="threed">С поворотами</b>
+          <small data-i18n="threeds">ДС-04 · криволинейная, до 3 этажей</small>
         </button>
       </div>
     </div>
@@ -197,8 +236,8 @@ input[type=range]{width:100%;accent-color:var(--accent);height:2px}
     <div class="step">
       <div class="no">02</div>
       <div class="ttl" data-i18n="s2">Длина рельса</div>
-      <div class="row"><span data-i18n="lenL">По лестнице</span><span class="val"><span id="lenVal">12 400</span> mm</span></div>
-      <input id="len" type="range" min="3000" max="24000" step="100" value="12400">
+      <div class="row"><span data-i18n="lenL">По лестнице</span><span class="val"><span id="lenVal">7 200</span> mm</span></div>
+      <input id="len" type="range" min="3000" max="24000" step="100" value="7200">
       <div class="scale"><span>3 000</span><span>24 000 mm</span></div>
     </div>
 
@@ -206,7 +245,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:2px}
       <div class="no">03</div>
       <div class="ttl" data-i18n="s3">Платформа</div>
       <div class="chips">
-        <button class="chip on" data-w="900" data-d="1000">900 × 1000</button>
+        <button class="chip on" data-w="900" data-d="1250">900 × 1250</button>
         <button class="chip" data-w="1100" data-d="800">1100 × 800</button>
       </div>
     </div>
@@ -215,8 +254,8 @@ input[type=range]{width:100%;accent-color:var(--accent);height:2px}
       <div class="no">04</div>
       <div class="ttl" data-i18n="s4">Отделка</div>
       <div class="swatches">
-        <button class="sw on" data-fin="white"><i style="background:#e9e7e1"></i><span data-i18n="white">Белый</span></button>
-        <button class="sw" data-fin="graphite"><i style="background:#3a3d42"></i><span data-i18n="graphite">Графит</span></button>
+        <button class="sw on" data-fin="anthracite"><i style="background:#3b3f43"></i><span data-i18n="anthracite">Антрацит RAL 7016</span></button>
+        <button class="sw" data-fin="grey"><i style="background:#8b9096"></i><span data-i18n="grey">Серый</span></button>
         <button class="sw" data-fin="steel"><i style="background:linear-gradient(135deg,#d7d9dd 0%,#9aa0a8 45%,#e6e8ec 70%,#8f959d 100%)"></i><span data-i18n="steel">Нержавеющая сталь</span></button>
       </div>
     </div>
@@ -225,24 +264,24 @@ input[type=range]{width:100%;accent-color:var(--accent);height:2px}
       <div class="no">05</div>
       <div class="ttl" data-i18n="s5">Опции</div>
       <div class="ogrid">
-        <button class="opt on" data-opt="ups"><i></i><span data-i18n="o1">UPS и защита от падения</span></button>
-        <button class="opt on" data-opt="fold"><i></i><span data-i18n="o2">Складывание платформы</span></button>
-        <button class="opt on" data-opt="call"><i></i><span data-i18n="o3">Беспроводной вызов</span></button>
+        <button class="opt on" data-opt="ups"><i></i><span data-i18n="o1">ИБП, аварийный спуск</span></button>
+        <button class="opt on" data-opt="fold"><i></i><span data-i18n="o2">Автоскладывание платформы</span></button>
+        <button class="opt" data-opt="overload"><i></i><span data-i18n="o3">Датчик перегрузки</span></button>
         <button class="opt" data-opt="braille"><i></i><span data-i18n="o4">Кнопки Брайля</span></button>
       </div>
     </div>
 
     <div class="price">
-      <div class="k"><span data-i18n="pk">Ориентировочно · EXW</span> · <span id="priceType">прямая</span></div>
-      <div class="v">$ <span id="price">7 970</span></div>
-      <div class="n" data-i18n="pn">Предварительная оценка по КП завода UPSAFE от 23.12.2026. Доставка, таможня и монтаж считаются отдельно.</div>
+      <div class="k"><span data-i18n="pk">Ориентировочно · от</span> · <span id="priceType">прямая</span></div>
+      <div class="v"><span id="price">540 000</span> ₽</div>
+      <div class="n" data-i18n="pn">Базовая цена производителя (ДС-02 / ДС-03 / ДС-04). Зависит от длины трассы, опций и монтажа.</div>
       <button class="btn" data-i18n="cta2">Запросить точный расчёт</button>
     </div>
   </aside>
 </div>
 
 <div class="foot">
-  <div><b data-i18n="f1">Живая 3D-модель</b> · <span data-i18n="f2">наклонный подъёмник для МГН</span></div>
+  <div><b data-i18n="f1">3D-модель по реальному изделию</b> · <span data-i18n="f2">наклонный подъёмник для МГН</span></div>
   <div data-i18n="f3">Uplift Systems · 02.01.2027</div>
 </div>
 

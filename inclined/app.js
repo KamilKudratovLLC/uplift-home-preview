@@ -72,6 +72,8 @@ let run = 0;
 let rise = 0;
 let railA = new THREE.Vector3();
 let railB = new THREE.Vector3();
+let railPath = null;
+let railLength = 1;
 let platform = null;
 let anchors = { len: new THREE.Vector3(), h: new THREE.Vector3(), ang: new THREE.Vector3() };
 let center = new THREE.Vector3(0, 2, 0);
@@ -236,35 +238,55 @@ function build() {
     world.add(beam(bot, top, 0.018, M.steel, 8));
   }
 
-  /* направляющая справа */
-  railA = new THREE.Vector3(0, 0, 0).addScaledVector(N, RAIL_H);
-  railB = new THREE.Vector3(run, rise, 0).addScaledVector(N, RAIL_H);
+  /* направляющая: горизонтальный заход внизу, подъём вдоль лестницы, горизонтальный выход наверху */
+  const tanA = Math.tan(ANG);
+  const yRailLow = 0.94;             // высота рельса, когда настил на уровне пола
+  const K = 1.48;                    // высота рельса над носками на подъёме
+  const x1 = (yRailLow - K) / tanA;  // нижний излом
+  const x2 = run + x1;               // верхний излом
+  const yTopRail = rise + yRailLow;
+
+  const P0 = new THREE.Vector3(-1.75, yRailLow, 0);
+  const P1 = new THREE.Vector3(x1, yRailLow, 0);
+  const P2 = new THREE.Vector3(x2, yTopRail, 0);
+  const P3 = new THREE.Vector3(run + 1.7, yTopRail, 0);
+
+  const d1 = new THREE.Vector3(1, 0, 0);
+  const d2 = new THREE.Vector3(Math.cos(ANG), Math.sin(ANG), 0);
+  const rr = 0.22;
+
+  railPath = new THREE.CurvePath();
+  railPath.add(new THREE.LineCurve3(P0, P1.clone().addScaledVector(d1, -rr)));
+  railPath.add(new THREE.QuadraticBezierCurve3(P1.clone().addScaledVector(d1, -rr), P1.clone(), P1.clone().addScaledVector(d2, rr)));
+  railPath.add(new THREE.LineCurve3(P1.clone().addScaledVector(d2, rr), P2.clone().addScaledVector(d2, -rr)));
+  railPath.add(new THREE.QuadraticBezierCurve3(P2.clone().addScaledVector(d2, -rr), P2.clone(), P2.clone().addScaledVector(d1, rr)));
+  railPath.add(new THREE.LineCurve3(P2.clone().addScaledVector(d1, rr), P3));
+  railLength = railPath.getLength();
+
+  railA = new THREE.Vector3(0, K, 0);
+  railB = new THREE.Vector3(run, rise + K, 0);
 
   for (const dz of [-0.055, 0.055]) {
-    const a = railA.clone().setZ(PLAT_Z + dz);
-    const b = railB.clone().setZ(PLAT_Z + dz);
-    world.add(beam(a, b, 0.026, M.rail, 12));
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(railPath, 160, 0.026, 10, false), M.rail);
+    tube.position.z = PLAT_Z + dz;
+    tube.castShadow = true;
+    world.add(tube);
   }
-  const ties = Math.max(2, Math.round(L / 0.7));
-  for (let i = 0; i <= ties; i += 1) {
-    const p = railA.clone().lerp(railB, i / ties);
-    world.add(box(0.05, 0.05, 0.13, M.rail, p.x, p.y, PLAT_Z));
-  }
+
   const postZ = PLAT_Z - 0.62;
-  const posts = Math.max(1, Math.round(L / 1.15));
-  for (let i = 0; i <= posts; i += 1) {
-    const s = (i / posts) * stringerLen;
-    const railPoint = railA.clone().addScaledVector(U, s);
-    const nose = new THREE.Vector3(0, 0, 0).addScaledVector(U, s);
-    nose.y -= 0.03;
-    // стойка на ступени и кронштейн к направляющей
-    world.add(beam(railPoint.clone().setZ(postZ), nose.clone().setZ(postZ), 0.024, M.rail, 10));
-    world.add(beam(railPoint.clone().setZ(postZ), railPoint.clone().setZ(PLAT_Z - 0.05), 0.022, M.rail, 8));
+  const groundAt = (x) => (x < 0 ? 0 : x > run ? rise : x * tanA);
+  const postCount = Math.max(2, Math.round(railLength / 1.15));
+  for (let i = 0; i <= postCount; i += 1) {
+    const pt = railPath.getPointAt(i / postCount);
+    const gy = groundAt(pt.x) - 0.02;
+    world.add(beam(new THREE.Vector3(pt.x, pt.y, postZ), new THREE.Vector3(pt.x, gy, postZ), 0.024, M.rail, 10));
+    world.add(beam(new THREE.Vector3(pt.x, pt.y, postZ), new THREE.Vector3(pt.x, pt.y, PLAT_Z - 0.05), 0.022, M.rail, 8));
   }
 
   /* платформа */
   platform = buildPlatform();
-  platform.position.set(railA.x, railA.y - 1.0, PLAT_Z);
+  const pStart = railPath.getPointAt(0.42);
+  platform.position.set(pStart.x, pStart.y - 1.0, PLAT_Z);
   world.add(platform);
 
   /* шкаф управления */
@@ -467,13 +489,14 @@ function animatePlatform(dt) {
   if (dwell > 0) {
     dwell -= dt;
   } else {
-    t += (dir * VIS_SPEED * dt) / L;
+    t += (dir * VIS_SPEED * dt) / railLength;
     if (t >= 1) { t = 1; dir = -1; dwell = 1.6; }
     if (t <= 0) { t = 0; dir = 1; dwell = 1.6; }
   }
-  platform.position.copy(railA).lerp(railB, t);
-  platform.position.y -= 1.0;
-  platform.position.z = PLAT_Z;
+  if (railPath) {
+    const pt = railPath.getPointAt(t);
+    platform.position.set(pt.x, pt.y - 1.0, PLAT_Z);
+  }
 
   // пандус поднимается, пока платформа в движении
   const ramp = platform.userData.ramp;

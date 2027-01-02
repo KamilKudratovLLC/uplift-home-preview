@@ -106,7 +106,19 @@ input[type=range]{width:100%;accent-color:var(--accent);height:2px}
 .gallery.on{display:flex}
 .gallery .gh{display:flex;align-items:center;justify-content:space-between;color:#cfcbc2;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px}
 .gallery .gh button{background:none;border:1px solid var(--line);color:#cfcbc2;border-radius:999px;padding:5px 12px;font-size:10px;letter-spacing:.1em}
+.gbody{flex:1;display:flex;gap:10px;min-height:0}
 .gallery .grid{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px;min-height:0}
+.gallery figure.active{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.specs{width:292px;flex:none;border:1px solid #262623;border-radius:4px;background:#111110;padding:12px;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.specs h4{margin:0;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#8b877f;font-weight:500}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;background:#171715;border:1px solid #2b2b28;color:#b9b5ad;border-radius:3px;padding:7px 0;font-size:11px;letter-spacing:.08em}
+.seg button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.spec-list{margin:0}
+.spec-row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #1e1e1c;font-size:11.5px}
+.spec-row dt{color:#8b877f}
+.spec-row dd{margin:0;color:#f2efe9;text-align:right;font-weight:500}
+.spec-note{font-size:10px;color:#6f6b63;line-height:1.4;margin-top:2px;padding-top:10px;border-top:1px solid #1e1e1c}
 .gallery figure{margin:0;position:relative;border:1px solid #262623;border-radius:4px;overflow:hidden;background:#fff}
 .gallery img{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
 .gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 12px 8px;font-size:10.5px;letter-spacing:.06em;color:#f2efe9;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.72) 100%)}
@@ -126,7 +138,9 @@ input[type=range]{width:100%;accent-color:var(--accent);height:2px}
   .cta{padding:0 14px;font-size:11px}
   .views{right:10px;top:10px}
   .vlabel{display:none}
+  .gbody{flex-direction:column}
   .gallery .grid{grid-template-columns:1fr;grid-template-rows:none;overflow:auto}
+  .specs{width:auto;flex:none}
 }
 </style>
 </head>
@@ -183,26 +197,38 @@ input[type=range]{width:100%;accent-color:var(--accent);height:2px}
 
     <div class="gallery" id="gallery">
       <div class="gh">
-        <span>Фото изделия · ДС-02 / ДС-03 / ДС-04</span>
+        <span>Кластер · ДС-02 / ДС-03 / ДС-04</span>
         <button data-close="1">Закрыть ✕</button>
       </div>
-      <div class="grid">
-        <figure>
-          <img src="./photos/ds02.png" alt="ДС-02 прямая трасса">
-          <figcaption><b>ДС-02</b>Прямая одномаршевая лестница · до 46° · длина не ограничена</figcaption>
-        </figure>
-        <figure>
-          <img src="./photos/ds03.png" alt="ДС-03 многомаршевая трасса">
-          <figcaption><b>ДС-03</b>Прямые многомаршевые лестницы с площадками · до 60°</figcaption>
-        </figure>
-        <figure>
-          <img src="./photos/ds04.png" alt="ДС-04 с поворотами">
-          <figcaption><b>ДС-04</b>Поворотные лестницы · до 8 поворотов на 90°</figcaption>
-        </figure>
-        <figure>
-          <img src="./photos/ds04-1.png" alt="ДС-04 криволинейная трасса">
-          <figcaption><b>ДС-04</b>Криволинейная трасса · до 3 этажей · до 30 м</figcaption>
-        </figure>
+      <div class="gbody">
+        <div class="grid">
+          <figure data-model="ds02">
+            <img src="./photos/ds02-clean.png" alt="ДС-02 прямая трасса">
+            <figcaption><b>ДС-02</b>Прямая одномаршевая лестница · до 46°</figcaption>
+          </figure>
+          <figure data-model="ds03">
+            <img src="./photos/ds03-clean.png" alt="ДС-03 многомаршевая трасса">
+            <figcaption><b>ДС-03</b>Прямые многомаршевые лестницы с площадками · до 60°</figcaption>
+          </figure>
+          <figure data-model="ds04">
+            <img src="./photos/ds04-clean.png" alt="ДС-04 с поворотами">
+            <figcaption><b>ДС-04</b>Поворотные лестницы · до 8 поворотов на 90°</figcaption>
+          </figure>
+          <figure data-model="ds04">
+            <img src="./photos/ds04b-clean.png" alt="ДС-04 криволинейная трасса">
+            <figcaption><b>ДС-04</b>Криволинейная трасса · до 3 этажей · до 30 м</figcaption>
+          </figure>
+        </div>
+        <aside class="specs">
+          <h4>Технические данные</h4>
+          <div class="seg" id="specSeg">
+            <button data-model="ds02" class="on">ДС-02</button>
+            <button data-model="ds03">ДС-03</button>
+            <button data-model="ds04">ДС-04</button>
+          </div>
+          <dl class="spec-list" id="specList"></dl>
+          <div class="spec-note" id="specNote"></div>
+        </aside>
       </div>
     </div>
   </section>

@@ -582,6 +582,55 @@ gallery.addEventListener('click', (e) => {
   }
 });
 
+/* ---------------- технические данные в кластере ---------------- */
+const SPECS = {
+  ds02: [
+    ['Грузоподъёмность', 'до 350 кг'],
+    ['Скорость', '0,15 м/с'],
+    ['Угол наклона', 'до 46°'],
+    ['Длина трассы', 'не ограничена'],
+    ['Платформа', '900–1250 × 700–900 мм'],
+    ['Питание', '220 В · 1,5 кВт'],
+    ['Исполнение', 'RAL 7016 антрацит'],
+  ],
+  ds03: [
+    ['Грузоподъёмность', 'до 350 кг'],
+    ['Скорость', '0,15 м/с'],
+    ['Угол наклона', 'до 60°'],
+    ['Высота подъёма', 'до 10 м'],
+    ['Длина трассы', 'до 100 м'],
+    ['Платформа', '900–1250 × 700–900 мм'],
+    ['Питание', '220 В · 1,5–2,2 кВт'],
+  ],
+  ds04: [
+    ['Грузоподъёмность', 'до 350 кг'],
+    ['Скорость', '0,15 м/с'],
+    ['Угол наклона', 'до 60°'],
+    ['Высота подъёма', 'до 3 этажей'],
+    ['Длина трассы', 'до 30 м'],
+    ['Повороты', '90° — до 8 · 180° — до 4'],
+    ['Платформа', '900–1250 × 700–900 мм'],
+  ],
+};
+const SPEC_NOTES = {
+  ds02: 'Один марш без поворотов и промежуточных площадок.',
+  ds03: 'Прямые лестницы с одним или несколькими маршами и площадками.',
+  ds04: 'Поворотные и криволинейные трассы, включая винтовые лестницы.',
+};
+
+function renderSpec(model) {
+  const list = document.getElementById('specList');
+  list.innerHTML = SPECS[model].map(([k, v]) => `<div class="spec-row"><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+  document.getElementById('specNote').textContent = SPEC_NOTES[model];
+  document.querySelectorAll('#specSeg button').forEach((b) => b.classList.toggle('on', b.dataset.model === model));
+  document.querySelectorAll('#gallery figure').forEach((f) => f.classList.toggle('active', f.dataset.model === model));
+}
+
+document.querySelectorAll('#specSeg button').forEach((b) => {
+  b.addEventListener('click', () => renderSpec(b.dataset.model));
+});
+renderSpec('ds02');
+
 /* ---------------- локализация ---------------- */
 const I18N = {
   ru: {

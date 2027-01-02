@@ -2,12 +2,13 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<title>Inclined platform — configurator draft · Uplift Systems</title>
+<title>Наклонный подъёмник — 3D-конфигуратор · Uplift Systems</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 :root{
   --bg:#0b0b0b; --panel:#101010; --panel-2:#161615; --line:#2b2b28; --line-soft:#1e1e1c;
   --text:#f2efe9; --text-soft:#cfcbc2; --muted:#8b877f; --accent:#a59483; --accent-ink:#17140f;
+  --blue:#5b9bd5;
   --font:"Inter","Helvetica Neue",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
 }
 *{box-sizing:border-box}
@@ -17,9 +18,8 @@ button{font-family:inherit;cursor:pointer}
 
 /* ---------- header ---------- */
 .topbar{display:flex;align-items:center;gap:18px;height:70px;padding:0 18px;border-bottom:1px solid var(--line)}
-.brand{display:flex;flex-direction:column;line-height:1}
-.brand b{font-size:26px;font-weight:700;letter-spacing:-.02em}
-.brand span{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.brand{display:flex;align-items:center;text-decoration:none}
+.brand img{height:38px;width:auto;display:block;filter:brightness(0) invert(1);opacity:.95}
 .spacer{flex:1}
 .langs{display:flex;border:1px solid var(--line);border-radius:999px;padding:2px}
 .langs button{background:transparent;border:0;color:var(--muted);font-size:11px;letter-spacing:.14em;padding:8px 14px;border-radius:999px}
@@ -33,21 +33,34 @@ button{font-family:inherit;cursor:pointer}
 .cat small{display:block;font-size:9px;letter-spacing:.04em;color:inherit;opacity:.65;text-transform:none;margin-top:2px}
 
 /* ---------- layout ---------- */
-.main{display:grid;grid-template-columns:minmax(0,1fr) 460px;height:calc(100% - 70px - 62px)}
-.viewer{position:relative;background:radial-gradient(120% 120% at 50% 40%,#1a1a18 0%,#0a0a0a 70%);overflow:hidden}
-.viewer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .25s, transform .5s}
-.vignette{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 68%,rgba(0,0,0,.55) 100%);pointer-events:none}
-.vlabel{position:absolute;left:18px;top:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 452px;height:calc(100% - 70px - 62px)}
+.viewer{position:relative;background:radial-gradient(120% 120% at 55% 35%,#181817 0%,#0a0a0a 72%);overflow:hidden}
+.viewer canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+.viewer canvas:active{cursor:grabbing}
+
+.vlabel{position:absolute;left:18px;top:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;pointer-events:none}
 .vlabel .tag{background:rgba(11,11,11,.72);border:1px solid var(--line);border-radius:3px;padding:7px 10px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-soft);backdrop-filter:blur(6px)}
 .vlabel .tag b{color:var(--text);font-weight:600}
-.viewtoggle{position:absolute;right:18px;top:16px;display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:rgba(11,11,11,.72);backdrop-filter:blur(6px)}
-.viewtoggle button{background:transparent;border:0;color:var(--muted);font-size:10.5px;letter-spacing:.08em;padding:7px 12px}
-.viewtoggle button.on{background:var(--accent);color:var(--accent-ink);font-weight:600}
-.viewtoggle.hide{display:none}
+
+.views{position:absolute;right:18px;top:16px;display:flex;gap:6px}
+.vbtn{background:rgba(11,11,11,.72);border:1px solid var(--line);color:var(--muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;border-radius:999px;backdrop-filter:blur(6px)}
+.vbtn:hover{color:var(--text)}
+.vbtn.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+
+.lab{position:absolute;transform:translate(-50%,-50%);font-size:9.5px;letter-spacing:.12em;color:var(--text-soft);
+  background:rgba(11,11,11,.78);border:1px solid var(--line);padding:3px 7px;border-radius:3px;white-space:nowrap;pointer-events:none;
+  font-variant-numeric:tabular-nums;transition:opacity .2s}
+.lab b{color:var(--text);font-weight:600}
+.lab.acc{border-color:#4a4438;color:var(--accent)}
+.lab.acc b{color:var(--accent)}
+
 .vchips{position:absolute;left:18px;bottom:18px;display:flex;gap:8px;flex-wrap:wrap}
 .vchip{background:rgba(11,11,11,.72);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:11px;color:var(--text-soft);backdrop-filter:blur(6px)}
 .vchip b{color:var(--text);font-weight:600}
-.vcredit{position:absolute;right:16px;bottom:16px;font-size:10px;color:rgba(242,239,233,.55);letter-spacing:.04em}
+.vnote{position:absolute;left:18px;top:56px;max-width:340px;font-size:10.5px;line-height:1.45;color:#b7a48c;background:rgba(23,20,15,.82);border:1px solid #3a3226;border-radius:4px;padding:8px 10px;display:none}
+.vnote.on{display:block}
+.vhint{position:absolute;right:18px;top:58px;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#5f5c56;pointer-events:none}
+.vcredit{position:absolute;right:16px;bottom:16px;font-size:10px;color:rgba(242,239,233,.45);letter-spacing:.04em}
 
 /* ---------- panel ---------- */
 .panel{background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;padding:16px 22px 12px}
@@ -91,22 +104,24 @@ input[type=range]{width:100%;accent-color:var(--accent);height:2px}
 @media (max-width: 980px){
   html,body{height:auto;overflow:auto}
   .main{display:block;height:auto}
-  .viewer{height:46vh}
+  .viewer{height:52vh}
   .panel{border-left:0;border-top:1px solid var(--line);overflow:visible}
   .cats{overflow-x:auto;white-space:nowrap}
   .cat{min-width:auto}
-  .vcredit{display:none}
+  .vcredit,.vhint{display:none}
   .foot{height:auto;padding:12px 18px;flex-direction:column;align-items:flex-start;gap:4px}
   .topbar{height:60px;padding:0 12px;gap:10px}
-  .brand b{font-size:22px}
+  .brand img{height:30px}
   .cta{padding:0 14px;font-size:11px}
+  .views{right:10px;top:10px}
+  .vlabel{display:none}
 }
 </style>
 </head>
 <body>
 
 <div class="topbar">
-  <div class="brand"><b>Uplift</b><span>Systems</span></div>
+  <a class="brand" href="../" aria-label="Uplift Systems"><img src="assets/logo-uplift-name.webp" alt="Uplift Systems"></a>
   <div class="spacer"></div>
   <div class="langs">
     <button id="btn-ru" class="on">RU</button>
@@ -122,34 +137,44 @@ input[type=range]{width:100%;accent-color:var(--accent);height:2px}
 </div>
 
 <div class="main">
-  <div class="viewer">
-    <img id="photo" src="straight.jpg" alt="">
-    <div class="vignette"></div>
+  <section class="viewer" id="viewer">
+    <canvas id="scene"></canvas>
+
     <div class="vlabel">
       <div class="tag"><b>INCLINED PLATFORM</b> · UPL-IP250</div>
       <div class="tag" id="tagType">STRAIGHT RACK</div>
     </div>
-    <div class="viewtoggle" id="viewtoggle">
-      <button id="v-parked" class="on" data-i18n="vpark">Парковка</button>
-      <button id="v-moving" data-i18n="vmove">В движении</button>
+
+    <div class="views" id="views">
+      <button class="vbtn on" data-view="axo" data-i18n="vaxo">Аксонометрия</button>
+      <button class="vbtn" data-view="side" data-i18n="vside">Сбоку</button>
+      <button class="vbtn" data-view="top" data-i18n="vtop">Сверху</button>
     </div>
+
+    <div class="lab" id="labLen"></div>
+    <div class="lab acc" id="labH"></div>
+    <div class="lab" id="labAng"></div>
+
     <div class="vchips">
       <div class="vchip"><b>250</b> kg</div>
-      <div class="vchip"><b>0,15</b> m/s</div>
+      <div class="vchip"><b>0.15</b> m/s</div>
       <div class="vchip"><b id="chipLen">12 400</b> mm</div>
-      <div class="vchip"><b>2</b> <span data-i18n="stops">остановки</span></div>
+      <div class="vchip"><b id="chipRise">—</b> mm <span data-i18n="rise">подъём</span></div>
+      <div class="vchip"><b id="chipTime">—</b> <span data-i18n="sec">с в пути</span></div>
     </div>
-    <div class="vcredit" data-i18n="credit">Рендер: Uplift Systems</div>
-  </div>
 
-  <div class="panel">
+    <div class="vnote" id="vnote"></div>
+    <div class="vhint" data-i18n="hint">Потяните, чтобы вращать · колесо — масштаб</div>
+    <div class="vcredit">Uplift Systems · 3D</div>
+  </section>
+
+  <aside class="panel">
     <h1 data-i18n="title">Наклонный подъёмник</h1>
-    <div class="sub" data-i18n="sub">Конфигуратор · макет интерфейса</div>
+    <div class="sub" data-i18n="sub">Конфигуратор · живая 3D-аксонометрия</div>
 
     <div class="step">
       <div class="no">01</div>
       <div class="ttl" data-i18n="s1">Тип трассы</div>
-
       <div class="cards3">
         <button class="tcard on" id="t-straight">
           <svg viewBox="0 0 64 34" fill="none"><path d="M4 30 L60 4" stroke="#cfcbc2" stroke-width="1.4"/><path d="M10 30 L66 4" stroke="#cfcbc2" stroke-width="1.4"/><rect x="24" y="15" width="14" height="7" stroke="#cfcbc2" stroke-width="1.2"/></svg>
@@ -213,79 +238,14 @@ input[type=range]{width:100%;accent-color:var(--accent);height:2px}
       <div class="n" data-i18n="pn">Предварительная оценка по КП завода UPSAFE от 23.12.2026. Доставка, таможня и монтаж считаются отдельно.</div>
       <button class="btn" data-i18n="cta2">Запросить точный расчёт</button>
     </div>
-  </div>
+  </aside>
 </div>
 
 <div class="foot">
-  <div><b data-i18n="f1">Макет конфигуратора</b> · <span data-i18n="f2">наклонный подъёмник для МГН</span></div>
-  <div data-i18n="f3">Uplift Systems · 24.12.2026 · внутреннее согласование</div>
+  <div><b data-i18n="f1">Живая 3D-модель</b> · <span data-i18n="f2">наклонный подъёмник для МГН</span></div>
+  <div data-i18n="f3">Uplift Systems · 02.01.2027</div>
 </div>
 
-<script>
-const S = {type:'straight', pos:'parked', len:12400, w:900, d:1000, fin:'white', ups:true, fold:true, call:true, braille:false};
-const TYPES = {
-  straight:{rate:320,   photo:{parked:'straight.jpg', moving:'moving.jpg'}, tag:'STRAIGHT RACK'},
-  '2d':    {rate:343.2, photo:{parked:'two_d.jpg',  moving:'two_d.jpg'},  tag:'2D RACK · TURN'},
-  '3d':    {rate:null,  photo:{parked:'curve.jpg',  moving:'curve.jpg'},  tag:'3D CURVED'}
-};
-const PLATFORM = 3200, PACK = 200;
-const TYPE_NAME = {straight:{ru:'прямая',en:'straight'},'2d':{ru:'с поворотом',en:'with a turn'},'3d':{ru:'изогнутая',en:'curved'}};
-let LANG='ru';
-
-function fmt(n){return n.toLocaleString('ru-RU').replace(/,/g,' ')}
-function render(){
-  const t=TYPES[S.type];
-  document.getElementById('photo').src = t.photo[S.pos];
-  document.getElementById('tagType').textContent = t.tag;
-  document.getElementById('lenVal').textContent = fmt(S.len);
-  document.getElementById('chipLen').textContent = fmt(S.len);
-  document.getElementById('viewtoggle').classList.toggle('hide', S.type!=='straight');
-  document.getElementById('priceType').textContent = TYPE_NAME[S.type][LANG];
-  if (t.rate===null){ document.getElementById('price').textContent = LANG==='ru' ? 'по запросу' : 'on request'; }
-  else {
-    let p = PLATFORM + PACK + t.rate * S.len/1000;
-    if (S.ups) p += 597;
-    if (S.braille) p += 90;
-    if (S.w===1100) p += 120;
-    document.getElementById('price').textContent = fmt(Math.round(p/10)*10);
-  }
-  const img=document.getElementById('photo');
-  img.style.filter = S.fin==='graphite' ? 'grayscale(.35) brightness(.78) contrast(1.05)'
-                    : S.fin==='steel' ? 'grayscale(.15) contrast(1.08) brightness(1.02)' : 'none';
-}
-function setType(t){
-  S.type=t;
-  ['straight','2d','3d'].forEach(k=>document.getElementById('t-'+k).classList.toggle('on', k===t));
-  render();
-}
-document.getElementById('t-straight').onclick=()=>setType('straight');
-document.getElementById('t-2d').onclick=()=>setType('2d');
-document.getElementById('t-3d').onclick=()=>setType('3d');
-document.getElementById('v-parked').onclick=()=>{S.pos='parked';document.getElementById('v-parked').classList.add('on');document.getElementById('v-moving').classList.remove('on');render();};
-document.getElementById('v-moving').onclick=()=>{S.pos='moving';document.getElementById('v-moving').classList.add('on');document.getElementById('v-parked').classList.remove('on');render();};
-document.getElementById('len').oninput=e=>{S.len=+e.target.value;render();};
-document.querySelectorAll('.chip[data-w]').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('.chip[data-w]').forEach(x=>x.classList.remove('on')); b.classList.add('on');
-  S.w=+b.dataset.w; S.d=+b.dataset.d; render();});
-document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('.sw').forEach(x=>x.classList.remove('on')); b.classList.add('on');
-  S.fin=b.dataset.fin; render();});
-document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
-  b.classList.toggle('on'); S[b.dataset.opt]=b.classList.contains('on'); render();});
-
-const I18N = {
- ru:{cta:'Получить расчёт',cat1:'Дом и коттедж',cat1s:'2–6 остановок',cat2:'Пассажирские лифты',cat2s:'630–1000 кг',cat3:'Наклонные подъёмники',cat3s:'платформы для МГН',stops:'остановки',credit:'Рендер: Uplift Systems',title:'Наклонный подъёмник',sub:'Конфигуратор · макет интерфейса',s1:'Тип трассы',straight:'Прямая',straights:'одна лестница, без поворотов',twod:'С поворотом',twods:'две лестницы и площадка, 90–180°',threed:'Изогнутая',threeds:'винтовая или дугой, переменный радиус',s2:'Длина рельса',lenL:'По лестнице',s3:'Платформа',s4:'Отделка',white:'Белый',graphite:'Графит',steel:'Нержавеющая сталь',s5:'Опции',o1:'UPS и защита от падения',o2:'Складывание платформы',o3:'Беспроводной вызов',o4:'Кнопки Брайля',pk:'Ориентировочно · EXW',pn:'Предварительная оценка по КП завода UPSAFE от 23.12.2026. Доставка, таможня и монтаж считаются отдельно.',cta2:'Запросить точный расчёт',f1:'Макет конфигуратора',f2:'наклонный подъёмник для МГН',f3:'Uplift Systems · 24.12.2026 · внутреннее согласование',vpark:'Парковка',vmove:'В движении'},
- en:{cta:'Get a price estimate',cat1:'Home & cottage',cat1s:'2–6 stops',cat2:'Passenger lifts',cat2s:'630–1000 kg',cat3:'Inclined lifts',cat3s:'platforms for disabled',stops:'stops',credit:'Render: Uplift Systems',title:'Inclined platform lift',sub:'Configurator · interface mock-up',s1:'Track type',straight:'Straight',straights:'one flight, no turns',twod:'With a turn',twods:'two flights and a landing, 90–180°',threed:'Curved',threeds:'spiral or arc, variable radius',s2:'Track length',lenL:'Along the stairs',s3:'Platform',s4:'Finish',white:'White',graphite:'Graphite',steel:'Stainless steel',s5:'Options',o1:'UPS & fall protection',o2:'Folding platform',o3:'Wireless call',o4:'Braille buttons',pk:'Indicative · EXW',pn:'Preliminary estimate based on the UPSAFE quotation of 23 Dec 2026. Delivery, customs and installation are quoted separately.',cta2:'Request an exact quote',f1:'Configurator mock-up',f2:'inclined platform lift',f3:'Uplift Systems · 24 Dec 2026 · internal review',vpark:'Parked',vmove:'Travelling'}
-};
-function setLang(l){
-  LANG=l;
-  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n; if(I18N[l][k]) el.textContent=I18N[l][k];});
-  document.getElementById('btn-'+l).classList.add('on'); document.getElementById('btn-'+(l==='ru'?'en':'ru')).classList.remove('on');
-  render();
-}
-document.getElementById('btn-ru').onclick=()=>setLang('ru');
-document.getElementById('btn-en').onclick=()=>setLang('en');
-render();
-</script>
+<script type="module" src="./app.js"></script>
 </body>
 </html>
